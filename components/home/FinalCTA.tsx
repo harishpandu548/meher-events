@@ -7,16 +7,16 @@ import { COMPANY, waHref } from "@/lib/utils";
 
 export function FinalCTA() {
   return (
-    <section className="relative flex min-h-[70vh] items-center overflow-hidden bg-obsidian py-28">
+    <section className="relative flex min-h-[70vh] items-center overflow-hidden bg-espresso py-28">
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_30%,rgba(212,175,55,0.16),transparent_70%)]" />
-        <div className="noise-overlay" />
+        <div className="noise-overlay opacity-[0.025]" />
         <div
           aria-hidden
-          className="absolute inset-x-0 bottom-0 h-1/2 opacity-30"
+          className="absolute inset-x-0 bottom-0 h-1/2 opacity-20"
           style={{
             backgroundImage:
-              "repeating-linear-gradient(90deg, rgba(212,175,55,0.1) 0px, rgba(212,175,55,0.1) 2px, transparent 2px, transparent 70px)",
+              "repeating-linear-gradient(90deg, rgba(212,175,55,0.12) 0px, rgba(212,175,55,0.12) 2px, transparent 2px, transparent 70px)",
             maskImage: "linear-gradient(to top, black, transparent)",
           }}
         />
@@ -57,7 +57,7 @@ export function FinalCTA() {
           </LinkButton>
           <LinkButton
             href={waHref(COMPANY.whatsappNumber)}
-            variant="secondary"
+            variant="outlineLight"
             target="_blank"
           >
             <MessageCircle className="mr-2 inline h-4 w-4" strokeWidth={1.5} />

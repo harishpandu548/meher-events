@@ -99,13 +99,13 @@ export function EnquiryForm() {
   }
 
   const inputClass =
-    "w-full border border-ivory/20 bg-transparent px-4 py-3 font-body text-sm text-ivory placeholder:text-ivory/35 focus:border-gold focus:outline-none";
+    "w-full border border-line bg-ivory px-4 py-3 font-body text-sm text-espresso placeholder:text-muted/60 focus:border-gold focus:outline-none";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
-          <label className="mb-2 block font-body text-xs uppercase tracking-[0.15em] text-ivory/50">
+          <label className="mb-2 block font-body text-xs uppercase tracking-[0.15em] text-muted">
             Full Name
           </label>
           <input
@@ -117,7 +117,7 @@ export function EnquiryForm() {
           {errors.name && <p className="mt-1 font-body text-xs text-red-400">{errors.name}</p>}
         </div>
         <div>
-          <label className="mb-2 block font-body text-xs uppercase tracking-[0.15em] text-ivory/50">
+          <label className="mb-2 block font-body text-xs uppercase tracking-[0.15em] text-muted">
             Phone Number
           </label>
           <input
@@ -133,7 +133,7 @@ export function EnquiryForm() {
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
-          <label className="mb-2 block font-body text-xs uppercase tracking-[0.15em] text-ivory/50">
+          <label className="mb-2 block font-body text-xs uppercase tracking-[0.15em] text-muted">
             Event Type
           </label>
           <select
@@ -141,9 +141,9 @@ export function EnquiryForm() {
             onChange={(e) => setForm((f) => ({ ...f, eventType: e.target.value }))}
             className={cn(inputClass, "appearance-none")}
           >
-            <option value="" className="bg-obsidian">Select event type</option>
+            <option value="" className="bg-ivory">Select event type</option>
             {eventTypeOptions.map((o) => (
-              <option key={o} value={o} className="bg-obsidian">
+              <option key={o} value={o} className="bg-ivory">
                 {o}
               </option>
             ))}
@@ -153,14 +153,14 @@ export function EnquiryForm() {
           )}
         </div>
         <div>
-          <label className="mb-2 block font-body text-xs uppercase tracking-[0.15em] text-ivory/50">
+          <label className="mb-2 block font-body text-xs uppercase tracking-[0.15em] text-muted">
             Event Date
           </label>
           <input
             type="date"
             value={form.eventDate}
             onChange={(e) => setForm((f) => ({ ...f, eventDate: e.target.value }))}
-            className={cn(inputClass, "[color-scheme:dark]")}
+            className={cn(inputClass, "[color-scheme:light]")}
           />
           {errors.eventDate && (
             <p className="mt-1 font-body text-xs text-red-400">{errors.eventDate}</p>
@@ -169,7 +169,7 @@ export function EnquiryForm() {
       </div>
 
       <div>
-        <label className="mb-2 block font-body text-xs uppercase tracking-[0.15em] text-ivory/50">
+        <label className="mb-2 block font-body text-xs uppercase tracking-[0.15em] text-muted">
           Event Location
         </label>
         <input
@@ -184,7 +184,7 @@ export function EnquiryForm() {
       </div>
 
       <div>
-        <label className="mb-3 block font-body text-xs uppercase tracking-[0.15em] text-ivory/50">
+        <label className="mb-3 block font-body text-xs uppercase tracking-[0.15em] text-muted">
           Services Required
         </label>
         <div className="flex flex-wrap gap-3">
@@ -198,8 +198,8 @@ export function EnquiryForm() {
                 className={cn(
                   "flex items-center gap-2 border px-4 py-2.5 font-body text-xs uppercase tracking-[0.1em] transition-all duration-300",
                   checked
-                    ? "border-gold bg-gold/10 text-gold"
-                    : "border-ivory/20 text-ivory/55 hover:border-ivory/40"
+                    ? "border-gold bg-gold/10 text-gold-dark"
+                    : "border-line text-espresso/60 hover:border-gold-dark/40"
                 )}
               >
                 {checked && <Check className="h-3.5 w-3.5" strokeWidth={2} />}
@@ -211,7 +211,7 @@ export function EnquiryForm() {
       </div>
 
       <div>
-        <label className="mb-2 block font-body text-xs uppercase tracking-[0.15em] text-ivory/50">
+        <label className="mb-2 block font-body text-xs uppercase tracking-[0.15em] text-muted">
           Additional Requirements
         </label>
         <textarea
@@ -229,7 +229,7 @@ export function EnquiryForm() {
           Send Enquiry via WhatsApp
         </Button>
         {opened && (
-          <p className="font-body text-xs text-ivory/50">
+          <p className="font-body text-xs text-muted">
             WhatsApp opened in a new tab with your details filled in — press
             send there to reach us. If it didn&apos;t open, check your
             browser&apos;s pop-up settings.

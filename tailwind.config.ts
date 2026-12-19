@@ -9,14 +9,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: "#080808",
-        charcoal: "#171717",
+        ivory: "#FFF9F0",
+        champagne: "#F3E8D5",
+        surface: "#FFFCF7",
         gold: {
           DEFAULT: "#D4AF37",
-          light: "#F5DFAD",
+          secondary: "#B88A44",
+          dark: "#9C702B",
+          light: "#F5DFA0",
         },
-        champagne: "#F5DFAD",
-        ivory: "#F5F3EE",
+        espresso: "#322B24",
+        muted: "#796D60",
+        line: "#E5D5BD",
+        wine: "#7A1C3A",
+        sapphire: "#1F6FA8",
       },
       fontFamily: {
         display: ["var(--font-display)", "serif"],
@@ -27,9 +33,9 @@ const config: Config = {
       },
       backgroundImage: {
         "gold-sheen":
-          "linear-gradient(115deg, #9c7a22 0%, #D4AF37 25%, #F5DFAD 45%, #D4AF37 65%, #9c7a22 100%)",
+          "linear-gradient(135deg, #9C702B 0%, #D4AF37 25%, #F5DFA0 50%, #D4AF37 75%, #9C702B 100%)",
         "stage-glow":
-          "radial-gradient(60% 60% at 50% 30%, rgba(212,175,55,0.18) 0%, rgba(8,8,8,0) 70%)",
+          "radial-gradient(60% 60% at 50% 30%, rgba(212,175,55,0.14) 0%, rgba(255,249,240,0) 70%)",
       },
       animation: {
         "fade-up": "fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards",

@@ -1,24 +1,24 @@
+import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
-import { Lightbulb } from "lucide-react";
+import { IllustrativeTag } from "@/components/ui/IllustrativeTag";
 
 export function ServicesIntro() {
   return (
-    <section className="relative bg-obsidian py-28 lg:py-40">
+    <section className="relative bg-ivory/95 py-28 lg:py-40">
       <div className="container-prod grid grid-cols-1 gap-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal>
             <SectionLabel>What We Do</SectionLabel>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="mt-8 font-display text-4xl font-bold leading-[1.05] text-ivory sm:text-5xl lg:text-6xl">
+            <h2 className="mt-8 font-display text-4xl font-bold leading-[1.05] text-espresso sm:text-5xl lg:text-6xl">
               Extraordinary events begin{" "}
               <span className="text-gold-sheen">behind the scenes.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
-            <p className="mt-8 max-w-xl font-body text-base leading-relaxed text-ivory/65 sm:text-lg">
+            <p className="mt-8 max-w-xl font-body text-base leading-relaxed text-muted sm:text-lg">
               Meher Events combines professional sound, intelligent lighting,
               stage infrastructure and visual technology into a single
               coordinated production. Every LED wall, speaker array and truss
@@ -33,7 +33,7 @@ export function ServicesIntro() {
                 (item) => (
                   <div key={item} className="flex items-center gap-3">
                     <span className="h-1 w-1 rounded-full bg-gold" />
-                    <span className="font-body text-xs uppercase tracking-[0.15em] text-ivory/60">
+                    <span className="font-body text-xs uppercase tracking-[0.15em] text-espresso/65">
                       {item}
                     </span>
                   </div>
@@ -44,13 +44,15 @@ export function ServicesIntro() {
         </div>
 
         <div className="relative lg:col-span-5">
-          <Reveal delay={0.15} className="relative h-[420px] lg:h-full lg:min-h-[480px]">
-            <MediaPlaceholder
-              tone="gold"
-              label="Technical Production Team at Work"
-              icon={Lightbulb}
-              className="h-full w-full"
+          <Reveal delay={0.15} className="relative h-[420px] overflow-hidden lg:h-full lg:min-h-[480px]">
+            <Image
+              src="/media/gallery/crew-preparing.webp"
+              alt="Technical production team preparing equipment"
+              fill
+              sizes="(min-width: 1024px) 42vw, 100vw"
+              className="object-cover"
             />
+            <IllustrativeTag />
             <div className="absolute -bottom-6 -left-6 hidden h-32 w-32 border border-gold/40 lg:block" />
           </Reveal>
         </div>

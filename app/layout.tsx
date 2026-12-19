@@ -1,22 +1,36 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { CustomCursor } from "@/components/ui/CustomCursor";
+import { BackgroundAtmosphere } from "@/components/ui/BackgroundAtmosphere";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { COMPANY } from "@/lib/utils";
 
-const display = Playfair_Display({
-  subsets: ["latin"],
+const display = localFont({
   variable: "--font-display",
-  weight: ["500", "600", "700", "800", "900"],
   display: "swap",
+  src: [
+    { path: "./fonts/playfair-display-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/playfair-display-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/playfair-display-700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/playfair-display-800.woff2", weight: "800", style: "normal" },
+    { path: "./fonts/playfair-display-900.woff2", weight: "900", style: "normal" },
+  ],
 });
 
-const body = Inter({
-  subsets: ["latin"],
+const body = localFont({
   variable: "--font-body",
-  weight: ["300", "400", "500", "600"],
   display: "swap",
+  src: [
+    { path: "./fonts/inter-300.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/inter-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/inter-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/inter-600.woff2", weight: "600", style: "normal" },
+  ],
 });
 
 const siteUrl = "https://meherevents.example.com";
@@ -87,9 +101,15 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <BackgroundAtmosphere />
+        <CustomCursor />
+        <SmoothScroll>
+          <Navbar />
+          <main className="relative z-10">{children}</main>
+          <Footer />
+        </SmoothScroll>
+        <ScrollToTop />
+        <WhatsAppButton />
       </body>
     </html>
   );

@@ -66,19 +66,19 @@ export function Process() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative bg-obsidian py-28 lg:py-40">
+    <section ref={sectionRef} className="relative bg-ivory/95 py-28 lg:py-40">
       <div className="container-prod">
         <Reveal>
           <SectionLabel>Our Process</SectionLabel>
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="mt-8 max-w-xl font-display text-4xl font-bold leading-[1.05] text-ivory sm:text-5xl">
+          <h2 className="mt-8 max-w-xl font-display text-4xl font-bold leading-[1.05] text-espresso sm:text-5xl">
             From first conversation to showtime.
           </h2>
         </Reveal>
 
         <div className="relative mt-20">
-          <div className="absolute left-0 right-0 top-6 hidden h-px bg-ivory/10 lg:block" />
+          <div className="absolute left-0 right-0 top-6 hidden h-px bg-line lg:block" />
           <div
             ref={lineRef}
             className="absolute left-0 top-6 hidden h-px w-full bg-gold lg:block"
@@ -89,16 +89,16 @@ export function Process() {
             {steps.map((step, i) => (
               <Reveal key={step.title} delay={i * 0.1}>
                 <div className="flex flex-col items-start">
-                  <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-obsidian">
-                    <step.icon className="h-5 w-5 text-gold" strokeWidth={1.5} />
+                  <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-ivory">
+                    <step.icon className="h-5 w-5 text-gold-dark" strokeWidth={1.5} />
                   </div>
-                  <span className="mt-6 font-body text-xs uppercase tracking-[0.2em] text-ivory/40">
+                  <span className="mt-6 font-body text-xs uppercase tracking-[0.2em] text-muted/80">
                     Step {i + 1}
                   </span>
-                  <h3 className="mt-2 font-display text-2xl text-ivory">
+                  <h3 className="mt-2 font-display text-2xl text-espresso">
                     {step.title}
                   </h3>
-                  <p className="mt-3 font-body text-sm leading-relaxed text-ivory/55">
+                  <p className="mt-3 font-body text-sm leading-relaxed text-muted">
                     {step.description}
                   </p>
                 </div>

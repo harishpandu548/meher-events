@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Instagram, ArrowUp, MapPin, Phone } from "lucide-react";
+import { motion } from "framer-motion";
+import { Instagram, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { COMPANY, telHref } from "@/lib/utils";
 import { services } from "@/lib/data/services";
@@ -17,13 +18,13 @@ const navLinks = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-ivory/10 bg-charcoal">
-      <div className="pointer-events-none absolute inset-0 bg-stage-glow opacity-60" />
+    <footer className="relative overflow-hidden border-t border-line bg-champagne">
+      <div className="pointer-events-none absolute inset-0 bg-stage-glow opacity-70" />
       <div className="container-prod relative z-10 py-20">
         <div className="grid grid-cols-1 gap-14 md:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-5 lg:col-span-2">
             <Logo size="md" />
-            <p className="max-w-sm font-body text-sm leading-relaxed text-ivory/60">
+            <p className="max-w-sm font-body text-sm leading-relaxed text-espresso/70">
               A Hyderabad-based technical event production company specialising
               in LED screens, professional audio, lighting, trussing, AV and
               special effects — engineering the technical backbone behind
@@ -33,7 +34,7 @@ export function Footer() {
               href={COMPANY.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 font-body text-xs uppercase tracking-[0.2em] text-ivory/70 transition-colors hover:text-gold"
+              className="inline-flex w-fit items-center gap-2 font-body text-xs uppercase tracking-[0.2em] text-espresso/70 transition-colors hover:text-gold-dark"
             >
               <Instagram className="h-4 w-4" strokeWidth={1.5} />
               {COMPANY.instagramHandle}
@@ -41,14 +42,14 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col gap-4">
-            <span className="font-body text-xs uppercase tracking-[0.3em] text-gold/80">
+            <span className="font-body text-xs uppercase tracking-[0.3em] text-gold-dark/90">
               Navigate
             </span>
             {navLinks.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="font-body text-sm text-ivory/60 transition-colors hover:text-gold"
+                className="font-body text-sm text-espresso/65 transition-colors hover:text-gold-dark"
               >
                 {l.label}
               </Link>
@@ -56,14 +57,14 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col gap-4">
-            <span className="font-body text-xs uppercase tracking-[0.3em] text-gold/80">
+            <span className="font-body text-xs uppercase tracking-[0.3em] text-gold-dark/90">
               Services
             </span>
             {services.slice(0, 6).map((s) => (
               <Link
                 key={s.slug}
-                href={`/services/${s.slug}`}
-                className="font-body text-sm text-ivory/60 transition-colors hover:text-gold"
+                href="/services"
+                className="font-body text-sm text-espresso/65 transition-colors hover:text-gold-dark"
               >
                 {s.shortTitle}
               </Link>
@@ -73,46 +74,40 @@ export function Footer() {
 
         <div className="gold-line my-12" />
 
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-col gap-3 font-body text-sm text-ivory/60 md:flex-row md:items-center md:gap-8">
-            <span className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-gold/70" strokeWidth={1.5} />
-              {COMPANY.address}
-            </span>
-            <span className="flex items-center gap-4">
-              {COMPANY.phones.map((p) => (
-                <a
-                  key={p}
-                  href={telHref(p)}
-                  className="flex items-center gap-2 transition-colors hover:text-gold"
-                >
-                  <Phone className="h-4 w-4 text-gold/70" strokeWidth={1.5} />
-                  {p}
-                </a>
-              ))}
-            </span>
-          </div>
-
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-2 self-start font-body text-xs uppercase tracking-[0.2em] text-ivory/60 transition-colors hover:text-gold md:self-auto"
-          >
-            Back to top
-            <ArrowUp className="h-4 w-4" strokeWidth={1.5} />
-          </button>
+        <div className="flex flex-col gap-3 font-body text-sm text-espresso/65 md:flex-row md:items-center md:gap-8">
+          <span className="flex items-center gap-2">
+            <MapPin className="h-4 w-4 text-gold-dark/80" strokeWidth={1.5} />
+            {COMPANY.address}
+          </span>
+          <span className="flex items-center gap-4">
+            {COMPANY.phones.map((p) => (
+              <a
+                key={p}
+                href={telHref(p)}
+                className="flex items-center gap-2 transition-colors hover:text-gold-dark"
+              >
+                <Phone className="h-4 w-4 text-gold-dark/80" strokeWidth={1.5} />
+                {p}
+              </a>
+            ))}
+          </span>
         </div>
 
-        <p className="mt-10 font-body text-[11px] uppercase tracking-[0.2em] text-ivory/30">
+        <p className="mt-10 font-body text-[11px] uppercase tracking-[0.2em] text-espresso/40">
           © {new Date().getFullYear()} Meher Events. All rights reserved.
         </p>
       </div>
 
-      <div
+      <motion.div
         aria-hidden
-        className="select-none pb-2 text-center font-display text-[18vw] font-semibold leading-none text-ivory/[0.03]"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        className="group select-none pb-2 text-center font-display text-[18vw] font-semibold leading-none"
       >
-        MEHER
-      </div>
+        <span className="text-outline-gold">MEHER</span>
+      </motion.div>
     </footer>
   );
 }

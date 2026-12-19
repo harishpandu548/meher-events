@@ -6,6 +6,10 @@ export type Service = {
   description: string;
   details: string[];
   mediaTone: "gold" | "blue" | "purple" | "amber" | "red" | "ivory";
+  /** Optional real photo/render under /public/media; illustrative, not a completed project shot. */
+  image?: string;
+  /** The image's natural width/height ratio (e.g. "700/438"), so containers can match it exactly with no cropping. */
+  imageAspect?: string;
 };
 
 export const services: Service[] = [
@@ -23,6 +27,8 @@ export const services: Service[] = [
       "Seamless integration with stage design and trussing",
     ],
     mediaTone: "blue",
+    image: "/media/services/led-screens.webp",
+    imageAspect: "1400/933",
   },
   {
     slug: "professional-audio",
@@ -38,6 +44,8 @@ export const services: Service[] = [
       "Wireless microphones and monitor setups",
     ],
     mediaTone: "purple",
+    image: "/media/services/professional-audio.webp",
+    imageAspect: "1400/933",
   },
   {
     slug: "stage-trussing",
@@ -53,6 +61,8 @@ export const services: Service[] = [
       "Structural planning around venue constraints",
     ],
     mediaTone: "ivory",
+    image: "/media/gallery/technical-crew.webp",
+    imageAspect: "1200/800",
   },
   {
     slug: "lighting",
@@ -68,6 +78,8 @@ export const services: Service[] = [
       "Programmed lighting cues for performances and ceremonies",
     ],
     mediaTone: "amber",
+    image: "/media/gallery/moving-head-rig.webp",
+    imageAspect: "1200/800",
   },
   {
     slug: "audio-visual-solutions",
@@ -83,6 +95,8 @@ export const services: Service[] = [
       "On-site technical crew for seamless execution",
     ],
     mediaTone: "blue",
+    image: "/media/services/audio-visual-solutions.webp",
+    imageAspect: "1400/933",
   },
   {
     slug: "special-effects",
@@ -98,6 +112,8 @@ export const services: Service[] = [
       "Available subject to event type and venue approval",
     ],
     mediaTone: "red",
+    image: "/media/services/special-effects.webp",
+    imageAspect: "1400/933",
   },
 ];
 

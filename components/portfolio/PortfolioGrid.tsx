@@ -1,11 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, Camera, ArrowLeft, ArrowRight } from "lucide-react";
 import { portfolioItems, type PortfolioItem } from "@/lib/data/portfolio";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
+import { IllustrativeTag } from "@/components/ui/IllustrativeTag";
 import { cn } from "@/lib/utils";
+import { useLenisLock } from "@/lib/useLenisLock";
 
 const categories = ["All", ...Array.from(new Set(portfolioItems.map((p) => p.category)))];
 
@@ -35,6 +38,8 @@ export function PortfolioGrid() {
 
   const activeItem = activeIndex !== null ? filtered[activeIndex] : null;
 
+  useLenisLock(activeItem !== null);
+
   return (
     <>
       <div className="flex flex-wrap gap-3">
@@ -45,8 +50,8 @@ export function PortfolioGrid() {
             className={cn(
               "border px-5 py-2.5 font-body text-xs uppercase tracking-[0.15em] transition-all duration-300",
               filter === c
-                ? "border-gold bg-gold text-obsidian"
-                : "border-ivory/20 text-ivory/60 hover:border-gold/60 hover:text-gold"
+                ? "border-gold bg-gold text-espresso"
+                : "border-line text-espresso/60 hover:border-gold-dark/50 hover:text-gold-dark"
             )}
           >
             {c}
@@ -65,25 +70,39 @@ export function PortfolioGrid() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5, delay: (i % 6) * 0.04 }}
               onClick={() => openAt(item)}
+              data-cursor-label="View"
               className="group block w-full break-inside-avoid text-left"
             >
               <div
                 className="relative w-full overflow-hidden"
-                style={{ aspectRatio: i % 3 === 0 ? "3/4" : "4/3" }}
+                style={{ aspectRatio: item.imageAspect ?? (i % 3 === 0 ? "3/4" : "4/3") }}
               >
-                <MediaPlaceholder
-                  tone={item.mediaTone}
-                  label={item.title}
-                  icon={Camera}
-                  className="h-full w-full transition-transform duration-700 group-hover:scale-105"
-                />
+                {item.image ? (
+                  <>
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <IllustrativeTag />
+                  </>
+                ) : (
+                  <MediaPlaceholder
+                    tone={item.mediaTone}
+                    label={item.title}
+                    icon={Camera}
+                    className="h-full w-full transition-transform duration-700 group-hover:scale-105"
+                  />
+                )}
               </div>
               <div className="mt-3">
-                <span className="font-body text-[11px] uppercase tracking-[0.2em] text-gold/70">
+                <span className="font-body text-[11px] uppercase tracking-[0.2em] text-gold-dark/90">
                   {item.category}
                   {item.illustrative ? " \u00b7 Illustrative" : ""}
                 </span>
-                <h3 className="mt-1 font-display text-lg text-ivory">
+                <h3 className="mt-1 font-display text-lg text-espresso">
                   {item.title}
                 </h3>
               </div>
@@ -98,7 +117,7 @@ export function PortfolioGrid() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] flex flex-col bg-obsidian/96 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] flex flex-col bg-espresso/96 backdrop-blur-sm"
             onClick={close}
           >
             <div className="flex items-center justify-between p-6">
@@ -120,13 +139,29 @@ export function PortfolioGrid() {
               >
                 <ArrowLeft className="h-6 w-6" strokeWidth={1.5} />
               </button>
-              <div className="relative aspect-[4/3] w-full">
-                <MediaPlaceholder
-                  tone={activeItem.mediaTone}
-                  label={activeItem.title}
-                  icon={Camera}
-                  className="h-full w-full"
-                />
+              <div
+                className="relative w-full max-h-full"
+                style={{ aspectRatio: activeItem.imageAspect ?? "4/3" }}
+              >
+                {activeItem.image ? (
+                  <>
+                    <Image
+                      src={activeItem.image}
+                      alt={activeItem.title}
+                      fill
+                      sizes="(min-width: 1024px) 60vw, 100vw"
+                      className="object-contain"
+                    />
+                    <IllustrativeTag />
+                  </>
+                ) : (
+                  <MediaPlaceholder
+                    tone={activeItem.mediaTone}
+                    label={activeItem.title}
+                    icon={Camera}
+                    className="h-full w-full"
+                  />
+                )}
               </div>
               <button
                 onClick={() => step(1)}

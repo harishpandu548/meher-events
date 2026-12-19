@@ -1,14 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-/**
- * Text-based placeholder brand mark.
- *
- * Replace with the supplied Meher Events logo artwork once available:
- * drop the dark-background logo file at /public/media/brand/logo-dark.png
- * (or .svg) and swap this component's markup for a <Image> of that file,
- * cropped to isolate the central mark as instructed in the brief.
- */
+const LOGO_ASPECT = 1536 / 710;
+
 export function Logo({
   className,
   size = "md",
@@ -16,25 +11,29 @@ export function Logo({
   className?: string;
   size?: "sm" | "md" | "lg";
 }) {
-  const sizes = {
-    sm: "text-lg",
-    md: "text-xl",
-    lg: "text-3xl md:text-4xl",
+  const heights = {
+    sm: 34,
+    md: 42,
+    lg: 64,
   };
+
+  const h = heights[size];
 
   return (
     <Link href="/" className={cn("inline-flex flex-col items-start leading-none", className)}>
-      <span
-        className={cn(
-          "font-display font-semibold tracking-[0.12em] text-gold-sheen",
-          sizes[size]
-        )}
-      >
-        MEHER EVENTS
+      <span className="relative" style={{ height: h, width: h * LOGO_ASPECT }}>
+        <Image
+          src="/media/brand/logo.webp"
+          alt="Meher Events"
+          fill
+          priority
+          sizes={`${Math.round(h * LOGO_ASPECT)}px`}
+          className="object-contain"
+        />
       </span>
       <span className="mt-1 flex items-center gap-1.5">
         <span className="h-px w-4 bg-gold/60" />
-        <span className="font-body text-[9px] uppercase tracking-[0.4em] text-ivory/50">
+        <span className="font-body text-[9px] uppercase tracking-[0.35em] text-espresso/50">
           Event Production
         </span>
       </span>

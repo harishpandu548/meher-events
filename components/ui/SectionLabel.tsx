@@ -3,11 +3,11 @@ import { cn } from "@/lib/utils";
 export function SectionLabel({
   children,
   className,
-  light,
+  onDark,
 }: {
   children: React.ReactNode;
   className?: string;
-  light?: boolean;
+  onDark?: boolean;
 }) {
   return (
     <div className={cn("flex items-center gap-4", className)}>
@@ -15,7 +15,7 @@ export function SectionLabel({
       <span
         className={cn(
           "font-body text-xs uppercase tracking-[0.35em]",
-          light ? "text-obsidian/60" : "text-gold/80"
+          onDark ? "text-gold-light/80" : "text-gold-dark/90"
         )}
       >
         {children}

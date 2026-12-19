@@ -20,24 +20,24 @@ const layers = [
     id: "led",
     label: "LED Visuals",
     icon: Monitor,
-    glow: "radial-gradient(60% 60% at 50% 35%, rgba(37,99,235,0.35), transparent 70%)",
-    accent: "#2563EB",
+    glow: "radial-gradient(60% 60% at 50% 35%, rgba(31,111,168,0.35), transparent 70%)",
+    accent: "#1F6FA8",
     copy: "Large-format backdrops and video walls delivering sharp, scalable visual storytelling.",
   },
   {
     id: "audio",
     label: "Audio",
     icon: Volume2,
-    glow: "radial-gradient(60% 60% at 50% 35%, rgba(168,85,247,0.35), transparent 70%)",
-    accent: "#A855F7",
+    glow: "radial-gradient(60% 60% at 50% 35%, rgba(122,28,58,0.35), transparent 70%)",
+    accent: "#B5567A",
     copy: "Line arrays and live mixing tuned to the room, so every word and note lands with clarity.",
   },
   {
     id: "sfx",
     label: "Special Effects",
     icon: Sparkles,
-    glow: "radial-gradient(60% 60% at 50% 35%, rgba(239,68,68,0.35), transparent 70%)",
-    accent: "#EF4444",
+    glow: "radial-gradient(60% 60% at 50% 35%, rgba(209,59,59,0.35), transparent 70%)",
+    accent: "#D13B3B",
     copy: "Atmospheric effects synchronized to light and sound for the final layer of spectacle.",
   },
 ];
@@ -47,20 +47,20 @@ export function LightSoundExperience() {
   const current = layers[active];
 
   return (
-    <section className="relative overflow-hidden bg-obsidian py-28 lg:py-40">
+    <section className="relative overflow-hidden bg-ivory/95 py-28 lg:py-40">
       <div className="container-prod relative z-10">
         <Reveal>
           <SectionLabel>Signature Experience</SectionLabel>
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="mt-8 max-w-2xl font-display text-4xl font-bold leading-[1.05] text-ivory sm:text-5xl">
+          <h2 className="mt-8 max-w-2xl font-display text-4xl font-bold leading-[1.05] text-espresso sm:text-5xl">
             From Silence to Spectacle.
           </h2>
         </Reveal>
 
         <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
           <div className="relative lg:col-span-7">
-            <div className="relative aspect-[4/3] w-full overflow-hidden border border-ivory/10 bg-charcoal sm:aspect-[16/10]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden border border-gold/30 bg-espresso sm:aspect-[16/10]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id}
@@ -111,20 +111,20 @@ export function LightSoundExperience() {
                     className={cn(
                       "group flex items-center gap-5 border px-6 py-5 text-left transition-all duration-400 ease-cinematic",
                       isActive
-                        ? "border-gold/50 bg-ivory/5"
-                        : "border-ivory/10 hover:border-ivory/25"
+                        ? "border-gold/50 bg-gold/5"
+                        : "border-line hover:border-gold-dark/30"
                     )}
                   >
                     <layer.icon
                       className="h-6 w-6 shrink-0 transition-colors duration-300"
-                      style={{ color: isActive ? layer.accent : "rgba(245,243,238,0.4)" }}
+                      style={{ color: isActive ? layer.accent : "rgba(50,43,36,0.35)" }}
                       strokeWidth={1.5}
                     />
                     <div>
                       <span
                         className={cn(
                           "font-display text-xl transition-colors duration-300",
-                          isActive ? "text-ivory" : "text-ivory/60"
+                          isActive ? "text-espresso" : "text-espresso/60"
                         )}
                       >
                         {layer.label}
@@ -136,7 +136,7 @@ export function LightSoundExperience() {
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
                             transition={{ duration: 0.4 }}
-                            className="mt-1 max-w-sm overflow-hidden font-body text-sm text-ivory/55"
+                            className="mt-1 max-w-sm overflow-hidden font-body text-sm text-muted"
                           >
                             {layer.copy}
                           </motion.p>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Play, X, Instagram, Film } from "lucide-react";
 import { reels, type Reel } from "@/lib/data/reels";
@@ -9,12 +10,14 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { LinkButton } from "@/components/ui/Button";
 import { COMPANY } from "@/lib/utils";
+import { useLenisLock } from "@/lib/useLenisLock";
 
 export function ReelsShowcase() {
   const [openReel, setOpenReel] = useState<Reel | null>(null);
+  useLenisLock(openReel !== null);
 
   return (
-    <section className="relative bg-charcoal py-28 lg:py-40">
+    <section className="relative bg-ivory/95 py-28 lg:py-40">
       <div className="container-prod">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div>
@@ -22,7 +25,7 @@ export function ReelsShowcase() {
               <SectionLabel>In Motion</SectionLabel>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="mt-8 max-w-xl font-display text-4xl font-bold leading-[1.05] text-ivory sm:text-5xl">
+              <h2 className="mt-8 max-w-xl font-display text-4xl font-bold leading-[1.05] text-espresso sm:text-5xl">
                 Experience Meher Events in Motion.
               </h2>
             </Reveal>
@@ -44,18 +47,29 @@ export function ReelsShowcase() {
                     ? setOpenReel(reel)
                     : window.open(reel.instagramUrl, "_blank", "noopener,noreferrer")
                 }
+                data-cursor-label="Play"
                 className="group relative block aspect-[9/16] w-full overflow-hidden text-left"
               >
-                <MediaPlaceholder
-                  tone="purple"
-                  label={reel.category}
-                  icon={Film}
-                  className="h-full w-full transition-transform duration-700 group-hover:scale-105"
-                  showTag={false}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/10 to-transparent" />
+                {reel.thumbnail ? (
+                  <Image
+                    src={reel.thumbnail}
+                    alt={reel.title}
+                    fill
+                    sizes="(min-width: 1024px) 23vw, (min-width: 640px) 31vw, 48vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                ) : (
+                  <MediaPlaceholder
+                    tone="purple"
+                    label={reel.category}
+                    icon={Film}
+                    className="h-full w-full transition-transform duration-700 group-hover:scale-105"
+                    showTag={false}
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/10 to-transparent" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/60 bg-obsidian/50 backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/60 bg-espresso/50 backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
                     <Play className="ml-0.5 h-5 w-5 fill-gold text-gold" />
                   </span>
                 </div>
@@ -72,7 +86,7 @@ export function ReelsShowcase() {
           ))}
         </div>
 
-        <p className="mt-6 font-body text-xs text-ivory/40">
+        <p className="mt-6 font-body text-xs text-muted/80">
           Reels open the original post on Instagram unless a video file has
           been added for in-page playback.
         </p>
@@ -84,7 +98,7 @@ export function ReelsShowcase() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-obsidian/95 p-6 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-espresso/95 p-6 backdrop-blur-sm"
             onClick={() => setOpenReel(null)}
           >
             <button
@@ -100,7 +114,7 @@ export function ReelsShowcase() {
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ duration: 0.3 }}
               onClick={(e) => e.stopPropagation()}
-              className="aspect-[9/16] w-full max-w-sm"
+              className="relative aspect-[9/16] max-h-[85vh] w-full max-w-sm overflow-hidden border border-gold/30 bg-black shadow-[0_20px_60px_-15px_rgba(0,0,0,0.6)]"
             >
               {openReel.localVideoSrc && (
                 <video
@@ -109,7 +123,8 @@ export function ReelsShowcase() {
                   autoPlay
                   muted
                   playsInline
-                  className="h-full w-full bg-black"
+                  style={{ colorScheme: "dark" }}
+                  className="h-full w-full object-contain"
                 />
               )}
             </motion.div>

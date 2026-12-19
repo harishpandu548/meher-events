@@ -4,6 +4,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -21,25 +23,49 @@ html {
 }
 
 body {
-  background-color: #080808;
-  color: #f5f3ee;
+  background-color: #fff9f0;
+  color: #322b24;
   overflow-x: hidden;
+}
+
+html.lenis {
+  height: auto;
+}
+
+html.lenis body {
+  min-height: 100vh;
+}
+
+@media (pointer: fine) and (hover: hover) {
+  body,
+  a,
+  button,
+  [role="button"] {
+    cursor: none;
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable="true"] {
+    cursor: auto;
+  }
 }
 
 ::selection {
   background: #d4af37;
-  color: #080808;
+  color: #322b24;
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #080808;
+  background: #fff9f0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
-  border: 2px solid #080808;
+  background: #e5d5bd;
+  border: 2px solid #fff9f0;
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -47,11 +73,48 @@ body {
 }
 
 .text-gold-sheen {
-  background: linear-gradient(115deg, #9c7a22 0%, #d4af37 25%, #f5dfad 45%, #d4af37 65%, #9c7a22 100%);
-  background-size: 200% auto;
+  background: linear-gradient(100deg, #b8872f 0%, #e8c565 30%, #d4af37 50%, #e8c565 70%, #b8872f 100%);
+  background-size: 250% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: sheen-drift 6s ease-in-out infinite;
+}
+
+@keyframes sheen-drift {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+.text-outline-gold {
+  -webkit-text-stroke: 1.5px rgba(156, 112, 43, 0.5);
+  color: transparent;
+  transition: color 0.6s ease, -webkit-text-stroke 0.6s ease;
+}
+
+.group:hover .text-outline-gold,
+.text-outline-gold.is-filled {
+  -webkit-text-stroke: 1.5px transparent;
+  background: linear-gradient(100deg, #b8872f 0%, #e8c565 30%, #d4af37 50%, #e8c565 70%, #b8872f 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen-drift 6s ease-in-out infinite;
+}
+
+.liquid-fill {
+  clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .liquid-fill,
+.group:focus-visible .liquid-fill {
+  clip-path: circle(140% at var(--x, 50%) var(--y, 50%));
 }
 
 .gold-line {
@@ -79,7 +142,7 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.045;
+  opacity: 0.02;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
   mix-blend-mode: overlay;
 }

@@ -1,13 +1,59 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Menu } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
+import { LinkButton } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+
+function NavLinkItem({
+  href,
+  label,
+  active,
+}: {
+  href: string;
+  label: string;
+  active: boolean;
+}) {
+  const ref = useRef<HTMLAnchorElement>(null);
+
+  const handleMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    ref.current?.style.setProperty("--x", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+    ref.current?.style.setProperty("--y", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+  };
+
+  return (
+    <Link
+      ref={ref}
+      href={href}
+      onMouseMove={handleMove}
+      data-cursor-plain
+      className="group relative isolate overflow-hidden rounded-full px-4 py-2 font-body text-xs uppercase tracking-[0.25em]"
+    >
+      <span aria-hidden className="liquid-fill absolute inset-0 -z-10 rounded-full bg-gold" />
+      <span
+        className={cn(
+          "relative transition-colors duration-500 group-hover:text-espresso",
+          active ? "text-gold-dark" : "text-espresso/70"
+        )}
+      >
+        {label}
+      </span>
+      {active && (
+        <motion.span
+          layoutId="nav-underline"
+          className="absolute -bottom-0.5 left-4 right-4 z-10 h-px bg-gold"
+        />
+      )}
+    </Link>
+  );
+}
 
 const links = [
   { href: "/", label: "Home" },
@@ -43,49 +89,38 @@ export function Navbar() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-cinematic",
           scrolled
-            ? "border-b border-ivory/10 bg-obsidian/90 backdrop-blur-md"
-            : "bg-gradient-to-b from-obsidian/70 via-obsidian/20 to-transparent"
+            ? "border-b border-line bg-ivory/90 shadow-[0_4px_24px_-8px_rgba(156,112,43,0.18)] backdrop-blur-md"
+            : "bg-gradient-to-b from-ivory/85 via-ivory/45 to-transparent"
         )}
       >
         <div className="container-prod flex h-20 items-center justify-between md:h-24">
           <Logo size="sm" className="md:hidden" />
           <Logo size="md" className="hidden md:inline-flex" />
 
-          <nav className="hidden items-center gap-10 lg:flex">
-            {links.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    "relative font-body text-xs uppercase tracking-[0.25em] transition-colors duration-300",
-                    active ? "text-gold" : "text-ivory/80 hover:text-gold"
-                  )}
-                >
-                  {link.label}
-                  {active && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute -bottom-2 left-0 h-px w-full bg-gold"
-                    />
-                  )}
-                </Link>
-              );
-            })}
+          <nav className="hidden items-center gap-2 lg:flex">
+            {links.map((link) => (
+              <NavLinkItem
+                key={link.href}
+                href={link.href}
+                label={link.label}
+                active={pathname === link.href}
+              />
+            ))}
           </nav>
 
-          <div className="flex items-center gap-6">
-            <Link
+          <div className="flex items-center gap-4">
+            <LinkButton
               href="/contact"
-              className="hidden border border-gold/60 px-6 py-3 font-body text-xs uppercase tracking-[0.2em] text-gold transition-all duration-300 hover:bg-gold hover:text-obsidian lg:inline-flex"
+              variant="ghost"
+              className="hidden !px-6 !py-3 !text-xs !tracking-[0.2em] lg:inline-flex"
             >
               Plan Your Event
-            </Link>
+            </LinkButton>
             <button
               aria-label="Open menu"
               onClick={() => setMobileOpen(true)}
-              className="inline-flex h-10 w-10 items-center justify-center text-ivory lg:hidden"
+              data-cursor-plain
+              className="inline-flex h-10 w-10 items-center justify-center text-espresso lg:hidden"
             >
               <Menu className="h-6 w-6" strokeWidth={1.5} />
             </button>
