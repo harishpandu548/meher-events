@@ -30,7 +30,7 @@ export function MobileMenu({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
           data-lenis-prevent
-          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-ivory"
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-ink"
         >
           <div className="container-prod flex h-20 shrink-0 items-center justify-between md:h-24">
             <Logo size="sm" />
@@ -38,7 +38,7 @@ export function MobileMenu({
               aria-label="Close menu"
               onClick={onClose}
               data-cursor-plain
-              className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-espresso"
+              className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-ivory"
             >
               <X className="h-6 w-6" strokeWidth={1.5} />
             </button>
@@ -60,7 +60,7 @@ export function MobileMenu({
                 <Link
                   href={link.href}
                   onClick={onClose}
-                  className="block py-1 font-display text-[clamp(1.5rem,6svh,3rem)] leading-tight text-espresso transition-colors duration-300 hover:text-gold-dark"
+                  className="block py-1 font-display text-[clamp(1.5rem,6svh,3rem)] leading-tight text-ivory transition-colors duration-300 hover:text-gold-dark"
                 >
                   {link.label}
                 </Link>
@@ -81,7 +81,7 @@ export function MobileMenu({
                   <a
                     key={p}
                     href={telHref(p)}
-                    className="font-body text-sm text-espresso/70 hover:text-gold-dark"
+                    className="font-body text-sm text-ivory/70 hover:text-gold-dark"
                   >
                     {p}
                   </a>

@@ -13,7 +13,7 @@ export function PortfolioPreview() {
   const rest = portfolioItems.filter((p) => !p.featured).slice(0, 3);
 
   return (
-    <section className="relative bg-ivory/95 py-20 md:py-28 xl:py-40">
+    <section className="relative bg-ink/95 py-20 md:py-28 xl:py-40">
       <div className="container-prod">
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
           <div>
@@ -21,7 +21,7 @@ export function PortfolioPreview() {
               <SectionLabel>Selected Work</SectionLabel>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="mt-8 max-w-xl font-display text-4xl font-bold leading-[1.05] text-espresso sm:text-5xl">
+              <h2 className="mt-8 max-w-xl font-display text-4xl font-bold leading-[1.05] text-ivory sm:text-5xl">
                 A glimpse into our productions.
               </h2>
             </Reveal>
@@ -64,11 +64,11 @@ export function PortfolioPreview() {
                       {item.category}
                       {item.illustrative ? " \u00b7 Illustrative" : ""}
                     </span>
-                    <h3 className="mt-1 font-display text-xl text-espresso lg:text-2xl">
+                    <h3 className="mt-1 font-display text-xl text-ivory lg:text-2xl">
                       {item.title}
                     </h3>
                   </div>
-                  <ArrowUpRight className="h-6 w-6 shrink-0 text-espresso/35 transition-colors group-hover:text-gold-dark" strokeWidth={1.5} />
+                  <ArrowUpRight className="h-6 w-6 shrink-0 text-ivory/35 transition-colors group-hover:text-gold-dark" strokeWidth={1.5} />
                 </div>
               </Link>
             </Reveal>
@@ -100,7 +100,7 @@ export function PortfolioPreview() {
                     />
                   )}
                 </div>
-                <h3 className="mt-3 font-display text-lg text-espresso/90">
+                <h3 className="mt-3 font-display text-lg text-ivory/90">
                   {item.title}
                 </h3>
                 <span className="font-body text-xs uppercase tracking-[0.15em] text-muted">

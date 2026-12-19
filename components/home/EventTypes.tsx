@@ -19,7 +19,7 @@ export function EventTypes() {
               <SectionLabel>Every Occasion</SectionLabel>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="mt-8 max-w-xl font-display text-4xl font-bold leading-[1.05] text-espresso sm:text-5xl">
+              <h2 className="mt-8 max-w-xl font-display text-4xl font-bold leading-[1.05] text-ivory sm:text-5xl">
                 Production built for the moment.
               </h2>
             </Reveal>

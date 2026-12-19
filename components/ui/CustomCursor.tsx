@@ -97,8 +97,8 @@ export function CustomCursor() {
         animate={{
           width: label ? 72 : hovered ? 44 : 32,
           height: label ? 72 : hovered ? 44 : 32,
-          backgroundColor: hovered ? "#D4AF37" : "rgba(255,249,240,0.55)",
-          borderColor: hovered ? "#D4AF37" : "rgba(156,112,43,0.5)",
+          backgroundColor: hovered ? "#D4AF37" : "rgba(13,11,8,0.55)",
+          borderColor: hovered ? "#D4AF37" : "rgba(212,175,55,0.45)",
         }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
         className="flex items-center justify-center rounded-full border backdrop-blur-sm"

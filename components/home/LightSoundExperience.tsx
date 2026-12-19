@@ -53,13 +53,13 @@ export function LightSoundExperience() {
   const current = layers[active];
 
   return (
-    <section className="relative overflow-hidden bg-ivory/95 py-20 md:py-28 xl:py-40">
+    <section className="relative overflow-hidden bg-ink/95 py-20 md:py-28 xl:py-40">
       <div className="container-prod relative z-10">
         <Reveal>
           <SectionLabel>Signature Experience</SectionLabel>
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="mt-8 max-w-2xl font-display text-4xl font-bold leading-[1.05] text-espresso sm:text-5xl">
+          <h2 className="mt-8 max-w-2xl font-display text-4xl font-bold leading-[1.05] text-ivory sm:text-5xl">
             From Silence to Spectacle.
           </h2>
         </Reveal>
@@ -110,14 +110,14 @@ export function LightSoundExperience() {
                   >
                     <layer.icon
                       className="h-6 w-6 shrink-0 transition-colors duration-300"
-                      style={{ color: isActive ? layer.accent : "rgba(50,43,36,0.35)" }}
+                      style={{ color: isActive ? layer.accent : "rgba(255,249,240,0.3)" }}
                       strokeWidth={1.5}
                     />
                     <div>
                       <span
                         className={cn(
                           "font-display text-xl transition-colors duration-300",
-                          isActive ? "text-espresso" : "text-espresso/60"
+                          isActive ? "text-ivory" : "text-ivory/60"
                         )}
                       >
                         {layer.label}

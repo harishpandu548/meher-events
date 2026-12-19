@@ -40,7 +40,7 @@ function NavLinkItem({
       <span
         className={cn(
           "relative transition-colors duration-500 group-hover:text-espresso",
-          active ? "text-gold-dark" : "text-espresso/70"
+          active ? "text-gold-dark" : "text-ivory/70"
         )}
       >
         {label}
@@ -86,8 +86,8 @@ export function Navbar() {
         className={cn(
           "animate-fade-down fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-cinematic",
           scrolled
-            ? "border-b border-line bg-ivory/90 shadow-[0_4px_24px_-8px_rgba(156,112,43,0.18)] backdrop-blur-md"
-            : "bg-gradient-to-b from-ivory/85 via-ivory/45 to-transparent"
+            ? "border-b border-line bg-ink/90 shadow-[0_4px_24px_-8px_rgba(156,112,43,0.18)] backdrop-blur-md"
+            : "bg-gradient-to-b from-ink/85 via-ink/45 to-transparent"
         )}
       >
         <div className="container-prod flex h-20 items-center justify-between md:h-24">
@@ -117,7 +117,7 @@ export function Navbar() {
               aria-label="Open menu"
               onClick={() => setMobileOpen(true)}
               data-cursor-plain
-              className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-espresso lg:hidden"
+              className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-ivory lg:hidden"
             >
               <Menu className="h-6 w-6" strokeWidth={1.5} />
             </button>

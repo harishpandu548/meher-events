@@ -42,13 +42,13 @@ export function Process() {
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section ref={sectionRef} className="relative bg-ivory/95 py-20 md:py-28 xl:py-40">
+    <section ref={sectionRef} className="relative bg-ink/95 py-20 md:py-28 xl:py-40">
       <div className="container-prod">
         <Reveal>
           <SectionLabel>Our Process</SectionLabel>
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="mt-8 max-w-xl font-display text-4xl font-bold leading-[1.05] text-espresso sm:text-5xl">
+          <h2 className="mt-8 max-w-xl font-display text-4xl font-bold leading-[1.05] text-ivory sm:text-5xl">
             From first conversation to showtime.
           </h2>
         </Reveal>
@@ -64,13 +64,13 @@ export function Process() {
             {steps.map((step, i) => (
               <Reveal key={step.title} delay={i * 0.1}>
                 <div className="flex flex-col items-start">
-                  <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-ivory">
+                  <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-ink">
                     <step.icon className="h-5 w-5 text-gold-dark" strokeWidth={1.5} />
                   </div>
                   <span className="mt-6 font-body text-xs uppercase tracking-[0.2em] text-muted/80">
                     Step {i + 1}
                   </span>
-                  <h3 className="mt-2 font-display text-2xl text-espresso">
+                  <h3 className="mt-2 font-display text-2xl text-ivory">
                     {step.title}
                   </h3>
                   <p className="mt-3 font-body text-sm leading-relaxed text-muted">

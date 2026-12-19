@@ -52,7 +52,7 @@ export function PortfolioGrid() {
               "border px-4 py-2.5 font-body sm:px-5 text-xs uppercase tracking-[0.15em] transition-all duration-300",
               filter === c
                 ? "border-gold bg-gold text-espresso"
-                : "border-line text-espresso/60 hover:border-gold-dark/50 hover:text-gold-dark"
+                : "border-line text-ivory/60 hover:border-gold-dark/50 hover:text-gold-dark"
             )}
           >
             {c}
@@ -103,7 +103,7 @@ export function PortfolioGrid() {
                   {item.category}
                   {item.illustrative ? " \u00b7 Illustrative" : ""}
                 </span>
-                <h3 className="mt-1 font-display text-lg text-espresso">
+                <h3 className="mt-1 font-display text-lg text-ivory">
                   {item.title}
                 </h3>
               </div>

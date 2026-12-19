@@ -44,7 +44,7 @@ export function ScrollToTop() {
           onMouseMove={handleMove}
           aria-label="Back to top"
           data-cursor-plain
-          className="group fixed bottom-[4.75rem] right-4 isolate sm:bottom-24 sm:right-6 z-40 inline-flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-gold/50 bg-ivory/90 text-gold-dark shadow-[0_8px_24px_-8px_rgba(156,112,43,0.35)] backdrop-blur-md transition-colors duration-500 hover:border-gold hover:text-espresso"
+          className="group fixed bottom-[4.75rem] right-4 isolate sm:bottom-24 sm:right-6 z-40 inline-flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-gold/50 bg-ink/90 text-gold-dark shadow-[0_8px_24px_-8px_rgba(156,112,43,0.35)] backdrop-blur-md transition-colors duration-500 hover:border-gold hover:text-espresso"
         >
           <span aria-hidden className="liquid-fill absolute inset-0 -z-10 rounded-full bg-gold" />
           <ArrowUp className="relative h-5 w-5" strokeWidth={1.5} />

@@ -19,7 +19,7 @@ const icons = [Monitor, Volume2, Construction, Lightbulb, Tv, Sparkles];
 export default function ServicesPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-ivory/95 pb-16 pt-32 sm:pt-40 lg:pb-20 lg:pt-52">
+      <section className="relative overflow-hidden bg-ink/95 pb-16 pt-32 sm:pt-40 lg:pb-20 lg:pt-52">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_20%_20%,rgba(212,175,55,0.1),transparent_70%)]" />
         <div className="noise-overlay" />
         <div className="container-prod relative z-10">
@@ -27,7 +27,7 @@ export default function ServicesPage() {
             <SectionLabel>Our Services</SectionLabel>
           </div>
           <div className="animate-fade-up" style={{ animationDelay: "80ms" }}>
-            <h1 className="mt-8 max-w-3xl font-display text-[2.6rem] font-extrabold min-[400px]:text-5xl leading-[0.98] text-espresso sm:text-6xl">
+            <h1 className="mt-8 max-w-3xl font-display text-[2.6rem] font-extrabold min-[400px]:text-5xl leading-[0.98] text-ivory sm:text-6xl">
               Six disciplines, engineered as one production.
             </h1>
           </div>
@@ -40,7 +40,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="relative bg-ivory/95">
+      <section className="relative bg-ink/95">
         {services.map((service, i) => {
           const Icon = icons[i];
           const reversed = i % 2 === 1;
@@ -92,7 +92,7 @@ export default function ServicesPage() {
                   <span className="font-body text-xs uppercase tracking-[0.3em] text-gold-dark/90">
                     0{i + 1}
                   </span>
-                  <h2 className="mt-4 font-display text-3xl font-bold text-espresso sm:text-4xl">
+                  <h2 className="mt-4 font-display text-3xl font-bold text-ivory sm:text-4xl">
                     {service.title}
                   </h2>
                   <p className="mt-2 font-body text-sm uppercase tracking-wide text-muted/90">

@@ -99,7 +99,7 @@ export function EnquiryForm() {
   }
 
   const inputClass =
-    "w-full min-w-0 rounded-none border border-line bg-ivory px-4 py-3 font-body text-base text-espresso lg:text-sm placeholder:text-muted/60 focus:border-gold focus:outline-none";
+    "w-full min-w-0 rounded-none border border-line bg-ink px-4 py-3 font-body text-base text-ivory lg:text-sm placeholder:text-muted/60 focus:border-gold focus:outline-none";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
@@ -141,9 +141,9 @@ export function EnquiryForm() {
             onChange={(e) => setForm((f) => ({ ...f, eventType: e.target.value }))}
             className={cn(inputClass, "appearance-none")}
           >
-            <option value="" className="bg-ivory">Select event type</option>
+            <option value="" className="bg-ink">Select event type</option>
             {eventTypeOptions.map((o) => (
-              <option key={o} value={o} className="bg-ivory">
+              <option key={o} value={o} className="bg-ink">
                 {o}
               </option>
             ))}
@@ -160,7 +160,7 @@ export function EnquiryForm() {
             type="date"
             value={form.eventDate}
             onChange={(e) => setForm((f) => ({ ...f, eventDate: e.target.value }))}
-            className={cn(inputClass, "h-[50px] appearance-none lg:h-[46px] [color-scheme:light]")}
+            className={cn(inputClass, "h-[50px] appearance-none lg:h-[46px] [color-scheme:dark]")}
           />
           {errors.eventDate && (
             <p className="mt-1 font-body text-xs text-red-400">{errors.eventDate}</p>
@@ -199,7 +199,7 @@ export function EnquiryForm() {
                   "flex items-center gap-2 border px-4 py-2.5 font-body text-xs uppercase tracking-[0.1em] transition-all duration-300",
                   checked
                     ? "border-gold bg-gold/10 text-gold-dark"
-                    : "border-line text-espresso/60 hover:border-gold-dark/40"
+                    : "border-line text-ivory/60 hover:border-gold-dark/40"
                 )}
               >
                 {checked && <Check className="h-3.5 w-3.5" strokeWidth={2} />}

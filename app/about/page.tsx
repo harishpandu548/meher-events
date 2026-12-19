@@ -41,7 +41,7 @@ const focusAreas = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-ivory/95 pb-16 pt-32 sm:pt-40 lg:pb-28 lg:pt-52">
+      <section className="relative overflow-hidden bg-ink/95 pb-16 pt-32 sm:pt-40 lg:pb-28 lg:pt-52">
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_80%_20%,rgba(212,175,55,0.1),transparent_70%)]" />
           <div className="noise-overlay" />
@@ -51,7 +51,7 @@ export default function AboutPage() {
             <SectionLabel>About Meher Events</SectionLabel>
           </div>
           <div className="animate-fade-up" style={{ animationDelay: "80ms" }}>
-            <h1 className="mt-8 max-w-4xl font-display text-[2.6rem] font-extrabold leading-[0.98] text-espresso min-[400px]:text-5xl sm:text-6xl lg:text-7xl">
+            <h1 className="mt-8 max-w-4xl font-display text-[2.6rem] font-extrabold leading-[0.98] text-ivory min-[400px]:text-5xl sm:text-6xl lg:text-7xl">
               Precision behind{" "}
               <span className="text-gold-sheen">every spectacle.</span>
             </h1>
@@ -85,7 +85,7 @@ export default function AboutPage() {
           </Reveal>
           <div className="flex flex-col justify-center lg:col-span-6">
             <Reveal>
-              <h2 className="font-display text-3xl font-bold leading-tight text-espresso sm:text-4xl">
+              <h2 className="font-display text-3xl font-bold leading-tight text-ivory sm:text-4xl">
                 A technical partner, not just a vendor.
               </h2>
             </Reveal>
@@ -111,7 +111,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="relative bg-ivory/95 py-20 lg:py-32">
+      <section className="relative bg-ink/95 py-20 lg:py-32">
         <div className="container-prod">
           <Reveal>
             <SectionLabel>What We Focus On</SectionLabel>
@@ -120,7 +120,7 @@ export default function AboutPage() {
             {focusAreas.map((area, i) => (
               <Reveal key={area.title} delay={i * 0.08}>
                 <area.icon className="h-7 w-7 text-gold-dark" strokeWidth={1.25} />
-                <h3 className="mt-5 font-display text-xl text-espresso">
+                <h3 className="mt-5 font-display text-xl text-ivory">
                   {area.title}
                 </h3>
                 <p className="mt-2 font-body text-sm leading-relaxed text-muted">
@@ -135,7 +135,7 @@ export default function AboutPage() {
       <section className="relative bg-champagne/95 py-20 lg:py-32">
         <div className="container-prod flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
           <Reveal>
-            <h2 className="max-w-xl font-display text-3xl font-bold leading-tight text-espresso sm:text-4xl">
+            <h2 className="max-w-xl font-display text-3xl font-bold leading-tight text-ivory sm:text-4xl">
               Let&apos;s talk about your event&apos;s technical production.
             </h2>
           </Reveal>

@@ -23,7 +23,7 @@ const variants: Record<Variant, { wrap: string; text: string; liquid?: string }>
   },
   secondary: {
     wrap: "border border-gold/50 bg-transparent hover:border-gold",
-    text: "text-espresso",
+    text: "text-ivory",
     liquid: "bg-gold/10",
   },
   outlineLight: {

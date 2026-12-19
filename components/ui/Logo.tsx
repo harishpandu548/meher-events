@@ -33,7 +33,7 @@ export function Logo({
       </span>
       <span className="mt-1 flex items-center gap-1.5">
         <span className="h-px w-4 bg-gold/60" />
-        <span className="whitespace-nowrap font-body text-[9px] uppercase tracking-[0.35em] text-espresso/50">
+        <span className="whitespace-nowrap font-body text-[9px] uppercase tracking-[0.35em] text-ivory/50">
           Event Production
         </span>
       </span>

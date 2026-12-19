@@ -9,9 +9,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Black-and-gold theme. "ivory" keeps its original light value — it now serves
+        // only as light text/accents on the dark page, never as a background (that's
+        // "ink"). "espresso" also keeps its original dark value, since it still works as
+        // dark text on solid gold and as photo-darkening overlays.
+        ink: "#0D0B08",
         ivory: "#FFF9F0",
-        champagne: "#F3E8D5",
-        surface: "#FFFCF7",
+        champagne: "#17130B",
+        surface: "#141009",
         gold: {
           DEFAULT: "#D4AF37",
           secondary: "#B88A44",
@@ -19,8 +24,8 @@ const config: Config = {
           light: "#F5DFA0",
         },
         espresso: "#322B24",
-        muted: "#796D60",
-        line: "#E5D5BD",
+        muted: "#A89C89",
+        line: "#2E2819",
         wine: "#7A1C3A",
         sapphire: "#1F6FA8",
       },

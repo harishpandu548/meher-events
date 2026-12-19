@@ -26,7 +26,7 @@ export function ServicesShowcase() {
           <SectionLabel>Our Capabilities</SectionLabel>
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="mt-8 max-w-3xl font-display text-4xl font-bold leading-[1.05] text-espresso sm:text-5xl">
+          <h2 className="mt-8 max-w-3xl font-display text-4xl font-bold leading-[1.05] text-ivory sm:text-5xl">
             Six disciplines. One seamless production.
           </h2>
         </Reveal>
@@ -48,13 +48,13 @@ export function ServicesShowcase() {
                       <span className="flex items-center gap-5">
                         <Icon
                           className={`h-5 w-5 transition-colors duration-300 ${
-                            isActive ? "text-gold-dark" : "text-espresso/35"
+                            isActive ? "text-gold-dark" : "text-ivory/35"
                           }`}
                           strokeWidth={1.5}
                         />
                         <span
                           className={`font-display text-xl transition-colors duration-300 xl:text-2xl ${
-                            isActive ? "text-gold-sheen" : "text-espresso/70"
+                            isActive ? "text-gold-sheen" : "text-ivory/70"
                           }`}
                         >
                           {service.title}
@@ -64,7 +64,7 @@ export function ServicesShowcase() {
                         className={`h-5 w-5 transition-all duration-300 ${
                           isActive
                             ? "translate-x-0 translate-y-0 text-gold-dark opacity-100"
-                            : "-translate-x-1 translate-y-1 text-espresso/25 opacity-0 group-hover:opacity-60"
+                            : "-translate-x-1 translate-y-1 text-ivory/25 opacity-0 group-hover:opacity-60"
                         }`}
                         strokeWidth={1.5}
                       />
@@ -155,7 +155,7 @@ export function ServicesShowcase() {
                     )}
                   </div>
                   <div className="mt-4 flex items-center justify-between">
-                    <h3 className="font-display text-xl text-espresso">
+                    <h3 className="font-display text-xl text-ivory">
                       {service.title}
                     </h3>
                     <ArrowUpRight className="h-5 w-5 shrink-0 text-gold-dark" strokeWidth={1.5} />

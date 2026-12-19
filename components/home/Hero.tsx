@@ -5,7 +5,7 @@ import { IllustrativeTag } from "@/components/ui/IllustrativeTag";
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-ivory pt-24 lg:pt-20 lg:portrait:min-h-[52rem]">
+    <section className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-ink pt-24 lg:pt-20 lg:portrait:min-h-[52rem]">
       <div
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_15%_20%,rgba(212,175,55,0.08),transparent_70%)]"
@@ -18,7 +18,7 @@ export function Hero() {
             Hyderabad &middot; Technical Event Production
           </p>
 
-          <h1 className="font-display text-[9.6vw] font-extrabold leading-[0.98] text-espresso sm:text-[8vw] lg:text-[min(4.6vw,4.5rem)]">
+          <h1 className="font-display text-[9.6vw] font-extrabold leading-[0.98] text-ivory sm:text-[8vw] lg:text-[min(4.6vw,4.5rem)]">
             <span className="block animate-fade-up">WE ENGINEER</span>
             <span className="block animate-fade-up [animation-delay:80ms]">UNFORGETTABLE</span>
             <span className="block animate-fade-up [animation-delay:160ms]">

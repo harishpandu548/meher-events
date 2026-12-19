@@ -5,14 +5,14 @@ import { IllustrativeTag } from "@/components/ui/IllustrativeTag";
 
 export function ServicesIntro() {
   return (
-    <section className="relative bg-ivory/95 py-20 md:py-28 xl:py-40">
+    <section className="relative bg-ink/95 py-20 md:py-28 xl:py-40">
       <div className="container-prod grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <Reveal>
             <SectionLabel>What We Do</SectionLabel>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="mt-8 font-display text-4xl font-bold leading-[1.05] text-espresso sm:text-5xl lg:text-6xl">
+            <h2 className="mt-8 font-display text-4xl font-bold leading-[1.05] text-ivory sm:text-5xl lg:text-6xl">
               Extraordinary events begin{" "}
               <span className="text-gold-sheen">behind the scenes.</span>
             </h2>
@@ -33,7 +33,7 @@ export function ServicesIntro() {
                 (item) => (
                   <div key={item} className="flex items-center gap-3">
                     <span className="h-1 w-1 shrink-0 rounded-full bg-gold" />
-                    <span className="font-body text-xs uppercase tracking-[0.15em] text-espresso/65">
+                    <span className="font-body text-xs uppercase tracking-[0.15em] text-ivory/65">
                       {item}
                     </span>
                   </div>

@@ -3,11 +3,11 @@ import { LinkButton } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-[80vh] flex-col items-center justify-center bg-ivory px-6 text-center">
+    <section className="flex min-h-[80vh] flex-col items-center justify-center bg-ink px-6 text-center">
       <span className="font-body text-xs uppercase tracking-[0.4em] text-gold-dark/90">
         404
       </span>
-      <h1 className="mt-6 font-display text-5xl font-extrabold text-espresso sm:text-6xl">
+      <h1 className="mt-6 font-display text-5xl font-extrabold text-ivory sm:text-6xl">
         This stage is empty.
       </h1>
       <p className="mt-5 max-w-md font-body text-muted">

@@ -18,7 +18,7 @@ export function ReelsShowcase() {
   useLenisLock(openReel !== null);
 
   return (
-    <section className="relative bg-ivory/95 py-20 md:py-28 xl:py-40">
+    <section className="relative bg-ink/95 py-20 md:py-28 xl:py-40">
       <div className="container-prod">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div>
@@ -26,7 +26,7 @@ export function ReelsShowcase() {
               <SectionLabel>In Motion</SectionLabel>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="mt-8 max-w-xl font-display text-4xl font-bold leading-[1.05] text-espresso sm:text-5xl">
+              <h2 className="mt-8 max-w-xl font-display text-4xl font-bold leading-[1.05] text-ivory sm:text-5xl">
                 Experience Meher Events in Motion.
               </h2>
             </Reveal>

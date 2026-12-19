@@ -14,13 +14,13 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="relative bg-ivory/95 pb-20 pt-32 sm:pb-28 sm:pt-36 lg:pt-44">
+    <section className="relative bg-ink/95 pb-20 pt-32 sm:pb-28 sm:pt-36 lg:pt-44">
       <div className="container-prod">
         <div className="animate-fade-up">
           <SectionLabel>Get In Touch</SectionLabel>
         </div>
         <div className="animate-fade-up" style={{ animationDelay: "80ms" }}>
-          <h1 className="mt-8 max-w-2xl font-display text-[2.6rem] font-extrabold min-[400px]:text-5xl leading-[0.98] text-espresso sm:text-6xl">
+          <h1 className="mt-8 max-w-2xl font-display text-[2.6rem] font-extrabold min-[400px]:text-5xl leading-[0.98] text-ivory sm:text-6xl">
             Let&apos;s plan your event.
           </h1>
         </div>
@@ -43,7 +43,7 @@ export default function ContactPage() {
                     <div key={p} className="flex items-center justify-between gap-4">
                       <a
                         href={telHref(p)}
-                        className="flex items-center gap-3 font-display text-xl text-espresso hover:text-gold-dark"
+                        className="flex items-center gap-3 font-display text-xl text-ivory hover:text-gold-dark"
                       >
                         <Phone className="h-5 w-5 text-gold-dark" strokeWidth={1.5} />
                         {p}
@@ -53,7 +53,7 @@ export default function ContactPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Chat on WhatsApp with ${p}`}
-                        className="flex h-11 w-11 shrink-0 items-center justify-center border border-line text-espresso/60 hover:border-gold hover:text-gold-dark"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center border border-line text-ivory/60 hover:border-gold hover:text-gold-dark"
                       >
                         <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
                       </a>
@@ -94,7 +94,7 @@ export default function ContactPage() {
                   href={COMPANY.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 flex items-center gap-3 font-display text-xl text-espresso hover:text-gold-dark"
+                  className="mt-5 flex items-center gap-3 font-display text-xl text-ivory hover:text-gold-dark"
                 >
                   <Instagram className="h-5 w-5 text-gold-dark" strokeWidth={1.5} />
                   {COMPANY.instagramHandle}
