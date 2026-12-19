@@ -99,7 +99,7 @@ export function EnquiryForm() {
   }
 
   const inputClass =
-    "w-full border border-line bg-ivory px-4 py-3 font-body text-sm text-espresso placeholder:text-muted/60 focus:border-gold focus:outline-none";
+    "w-full min-w-0 rounded-none border border-line bg-ivory px-4 py-3 font-body text-base text-espresso lg:text-sm placeholder:text-muted/60 focus:border-gold focus:outline-none";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
@@ -160,7 +160,7 @@ export function EnquiryForm() {
             type="date"
             value={form.eventDate}
             onChange={(e) => setForm((f) => ({ ...f, eventDate: e.target.value }))}
-            className={cn(inputClass, "[color-scheme:light]")}
+            className={cn(inputClass, "h-[50px] appearance-none lg:h-[46px] [color-scheme:light]")}
           />
           {errors.eventDate && (
             <p className="mt-1 font-body text-xs text-red-400">{errors.eventDate}</p>
@@ -224,9 +224,11 @@ export function EnquiryForm() {
       </div>
 
       <div className="mt-2 flex flex-col items-start gap-4">
-        <Button type="submit" variant="primary">
-          <MessageCircle className="mr-2 inline h-4 w-4" strokeWidth={1.5} />
-          Send Enquiry via WhatsApp
+        <Button type="submit" variant="primary" className="w-full px-4 sm:w-auto sm:px-8">
+          <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+          <span>
+            Send <span className="hidden sm:inline">Enquiry </span>via WhatsApp
+          </span>
         </Button>
         {opened && (
           <p className="font-body text-xs text-muted">

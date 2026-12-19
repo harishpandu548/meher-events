@@ -11,13 +11,13 @@ export const metadata: Metadata = {
 
 export default function PortfolioPage() {
   return (
-    <section className="relative bg-ivory/95 pb-28 pt-36 lg:pt-44">
+    <section className="relative bg-ivory/95 pb-20 pt-32 sm:pb-28 sm:pt-36 lg:pt-44">
       <div className="container-prod">
         <Reveal>
           <SectionLabel>Portfolio</SectionLabel>
         </Reveal>
         <Reveal delay={0.1}>
-          <h1 className="mt-8 max-w-3xl font-display text-5xl font-extrabold leading-[0.98] text-espresso sm:text-6xl">
+          <h1 className="mt-8 max-w-3xl font-display text-[2.6rem] font-extrabold min-[400px]:text-5xl leading-[0.98] text-espresso sm:text-6xl">
             Selected Work
           </h1>
         </Reveal>
@@ -29,7 +29,7 @@ export default function PortfolioPage() {
           </p>
         </Reveal>
 
-        <div className="mt-16">
+        <div className="mt-10 sm:mt-16">
           <PortfolioGrid />
         </div>
       </div>

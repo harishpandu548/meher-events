@@ -20,9 +20,9 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-line bg-champagne">
       <div className="pointer-events-none absolute inset-0 bg-stage-glow opacity-70" />
-      <div className="container-prod relative z-10 py-20">
-        <div className="grid grid-cols-1 gap-14 md:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col gap-5 lg:col-span-2">
+      <div className="container-prod relative z-10 py-16 lg:py-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4 lg:gap-14">
+          <div className="col-span-2 flex flex-col gap-5">
             <Logo size="md" />
             <p className="max-w-sm font-body text-sm leading-relaxed text-espresso/70">
               A Hyderabad-based technical event production company specialising
@@ -76,15 +76,15 @@ export function Footer() {
 
         <div className="flex flex-col gap-3 font-body text-sm text-espresso/65 md:flex-row md:items-center md:gap-8">
           <span className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-gold-dark/80" strokeWidth={1.5} />
+            <MapPin className="h-4 w-4 shrink-0 text-gold-dark/80" strokeWidth={1.5} />
             {COMPANY.address}
           </span>
-          <span className="flex items-center gap-4">
+          <span className="flex flex-wrap items-center gap-x-5 gap-y-3">
             {COMPANY.phones.map((p) => (
               <a
                 key={p}
                 href={telHref(p)}
-                className="flex items-center gap-2 transition-colors hover:text-gold-dark"
+                className="flex items-center gap-2 whitespace-nowrap transition-colors hover:text-gold-dark"
               >
                 <Phone className="h-4 w-4 text-gold-dark/80" strokeWidth={1.5} />
                 {p}
@@ -104,7 +104,7 @@ export function Footer() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        className="group select-none pb-2 text-center font-display text-[18vw] font-semibold leading-none"
+        className="group select-none pb-2 text-center font-display text-[min(18vw,22rem)] font-semibold leading-none"
       >
         <span className="text-outline-gold">MEHER</span>
       </motion.div>

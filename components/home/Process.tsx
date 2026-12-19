@@ -66,7 +66,7 @@ export function Process() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative bg-ivory/95 py-28 lg:py-40">
+    <section ref={sectionRef} className="relative bg-ivory/95 py-20 md:py-28 xl:py-40">
       <div className="container-prod">
         <Reveal>
           <SectionLabel>Our Process</SectionLabel>
@@ -77,7 +77,7 @@ export function Process() {
           </h2>
         </Reveal>
 
-        <div className="relative mt-20">
+        <div className="relative mt-12 lg:mt-20">
           <div className="absolute left-0 right-0 top-6 hidden h-px bg-line lg:block" />
           <div
             ref={lineRef}
@@ -85,7 +85,7 @@ export function Process() {
             style={{ transform: "scaleX(0)" }}
           />
 
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-4 lg:gap-8">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-12 lg:grid-cols-4 lg:gap-8">
             {steps.map((step, i) => (
               <Reveal key={step.title} delay={i * 0.1}>
                 <div className="flex flex-col items-start">

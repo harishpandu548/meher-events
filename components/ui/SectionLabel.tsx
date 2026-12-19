@@ -11,7 +11,7 @@ export function SectionLabel({
 }) {
   return (
     <div className={cn("flex items-center gap-4", className)}>
-      <span className="h-px w-10 bg-gold/60" />
+      <span className="h-px w-10 shrink-0 bg-gold/60" />
       <span
         className={cn(
           "font-body text-xs uppercase tracking-[0.35em]",

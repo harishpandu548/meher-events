@@ -7,7 +7,7 @@ import { COMPANY, waHref } from "@/lib/utils";
 
 export function FinalCTA() {
   return (
-    <section className="relative flex min-h-[70vh] items-center overflow-hidden bg-espresso py-28">
+    <section className="relative flex min-h-[min(70vh,48rem)] items-center overflow-hidden bg-espresso py-20 sm:py-28">
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_30%,rgba(212,175,55,0.16),transparent_70%)]" />
         <div className="noise-overlay opacity-[0.025]" />
@@ -28,7 +28,7 @@ export function FinalCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display text-5xl font-extrabold leading-[0.95] text-ivory sm:text-6xl lg:text-7xl"
+          className="font-display text-[8.6vw] font-extrabold leading-[0.98] text-ivory sm:text-6xl lg:text-7xl"
         >
           YOUR VISION.
           <br />
@@ -50,7 +50,7 @@ export function FinalCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, delay: 0.35 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-5"
+          className="mt-10 grid grid-cols-1 gap-4 min-[540px]:flex min-[540px]:items-center min-[540px]:justify-center min-[540px]:gap-5"
         >
           <LinkButton href="/contact" variant="primary">
             Discuss Your Event
@@ -60,7 +60,7 @@ export function FinalCTA() {
             variant="outlineLight"
             target="_blank"
           >
-            <MessageCircle className="mr-2 inline h-4 w-4" strokeWidth={1.5} />
+            <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} />
             Chat on WhatsApp
           </LinkButton>
         </motion.div>

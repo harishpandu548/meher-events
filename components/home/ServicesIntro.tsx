@@ -5,8 +5,8 @@ import { IllustrativeTag } from "@/components/ui/IllustrativeTag";
 
 export function ServicesIntro() {
   return (
-    <section className="relative bg-ivory/95 py-28 lg:py-40">
-      <div className="container-prod grid grid-cols-1 gap-16 lg:grid-cols-12">
+    <section className="relative bg-ivory/95 py-20 md:py-28 xl:py-40">
+      <div className="container-prod grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <Reveal>
             <SectionLabel>What We Do</SectionLabel>
@@ -32,7 +32,7 @@ export function ServicesIntro() {
               {["LED & Visuals", "Audio Systems", "Lighting Design", "Stage & Trussing", "AV Integration", "Special Effects"].map(
                 (item) => (
                   <div key={item} className="flex items-center gap-3">
-                    <span className="h-1 w-1 rounded-full bg-gold" />
+                    <span className="h-1 w-1 shrink-0 rounded-full bg-gold" />
                     <span className="font-body text-xs uppercase tracking-[0.15em] text-espresso/65">
                       {item}
                     </span>
@@ -44,7 +44,7 @@ export function ServicesIntro() {
         </div>
 
         <div className="relative lg:col-span-5">
-          <Reveal delay={0.15} className="relative h-[420px] overflow-hidden lg:h-full lg:min-h-[480px]">
+          <Reveal delay={0.15} className="relative aspect-[3/2] overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[480px]">
             <Image
               src="/media/gallery/crew-preparing.webp"
               alt="Technical production team preparing equipment"

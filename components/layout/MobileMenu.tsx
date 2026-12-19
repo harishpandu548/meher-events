@@ -29,21 +29,22 @@ export function MobileMenu({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
-          className="fixed inset-0 z-[60] flex flex-col bg-ivory"
+          data-lenis-prevent
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-ivory"
         >
-          <div className="container-prod flex h-20 items-center justify-between">
+          <div className="container-prod flex h-20 shrink-0 items-center justify-between md:h-24">
             <Logo size="sm" />
             <button
               aria-label="Close menu"
               onClick={onClose}
               data-cursor-plain
-              className="inline-flex h-10 w-10 items-center justify-center text-espresso"
+              className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-espresso"
             >
               <X className="h-6 w-6" strokeWidth={1.5} />
             </button>
           </div>
 
-          <nav className="container-prod flex flex-1 flex-col justify-center gap-2">
+          <nav className="container-prod flex flex-1 flex-col justify-center gap-1 py-4">
             {links.map((link, i) => (
               <motion.div
                 key={link.href}
@@ -59,7 +60,7 @@ export function MobileMenu({
                 <Link
                   href={link.href}
                   onClick={onClose}
-                  className="font-display text-4xl text-espresso transition-colors duration-300 hover:text-gold-dark sm:text-5xl"
+                  className="block py-1 font-display text-[clamp(1.5rem,6svh,3rem)] leading-tight text-espresso transition-colors duration-300 hover:text-gold-dark"
                 >
                   {link.label}
                 </Link>
@@ -71,7 +72,7 @@ export function MobileMenu({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.6 }}
-            className="container-prod flex flex-col gap-4 pb-10"
+            className="container-prod flex flex-col gap-4 pb-6 sm:pb-10"
           >
             <div className="gold-line" />
             <div className="flex flex-wrap items-center justify-between gap-4 pt-4">

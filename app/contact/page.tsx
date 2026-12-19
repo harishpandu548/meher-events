@@ -14,25 +14,25 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="relative bg-ivory/95 pb-28 pt-36 lg:pt-44">
+    <section className="relative bg-ivory/95 pb-20 pt-32 sm:pb-28 sm:pt-36 lg:pt-44">
       <div className="container-prod">
         <Reveal>
           <SectionLabel>Get In Touch</SectionLabel>
         </Reveal>
         <Reveal delay={0.1}>
-          <h1 className="mt-8 max-w-2xl font-display text-5xl font-extrabold leading-[0.98] text-espresso sm:text-6xl">
+          <h1 className="mt-8 max-w-2xl font-display text-[2.6rem] font-extrabold min-[400px]:text-5xl leading-[0.98] text-espresso sm:text-6xl">
             Let&apos;s plan your event.
           </h1>
         </Reveal>
 
-        <div className="mt-16 grid grid-cols-1 gap-16 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-10 sm:mt-16 lg:grid-cols-12 xl:gap-16">
           <Reveal delay={0.15} className="lg:col-span-7">
-            <div className="border border-line bg-champagne p-6 sm:p-10">
+            <div className="border border-line bg-champagne p-5 sm:p-10">
               <EnquiryForm />
             </div>
           </Reveal>
 
-          <div className="flex flex-col gap-8 lg:col-span-5">
+          <div className="flex flex-col gap-6 lg:col-span-5 lg:gap-8">
             <Reveal delay={0.1}>
               <div className="border border-line p-8">
                 <span className="font-body text-xs uppercase tracking-[0.3em] text-gold-dark/90">
@@ -53,7 +53,7 @@ export default function ContactPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Chat on WhatsApp with ${p}`}
-                        className="flex h-9 w-9 items-center justify-center border border-line text-espresso/60 hover:border-gold hover:text-gold-dark"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center border border-line text-espresso/60 hover:border-gold hover:text-gold-dark"
                       >
                         <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
                       </a>

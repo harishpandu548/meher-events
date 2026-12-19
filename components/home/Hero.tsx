@@ -26,21 +26,21 @@ const headingLine = {
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-ivory pt-24 lg:pt-20">
+    <section className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-ivory pt-24 lg:pt-20 lg:portrait:min-h-[52rem]">
       <div
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_15%_20%,rgba(212,175,55,0.08),transparent_70%)]"
       />
 
-      <div className="container-prod relative z-10 grid items-center gap-12 py-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
-        <div>
+      <div className="container-prod relative z-10 grid grid-cols-1 items-center gap-12 py-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+        <div className="min-w-0">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="mb-6 flex items-center gap-3 font-body text-xs uppercase tracking-[0.35em] text-gold-dark/90"
+            className="mb-6 flex items-center gap-3 font-body text-[10px] uppercase tracking-[0.1em] text-gold-dark/90 min-[420px]:text-xs min-[420px]:tracking-[0.12em] sm:tracking-[0.35em] lg:tracking-[0.2em] xl:tracking-[0.35em]"
           >
-            <span className="h-px w-8 bg-gold/60" />
+            <span className="h-px w-5 shrink-0 bg-gold/60 sm:w-8" />
             Hyderabad &middot; Technical Event Production
           </motion.p>
 
@@ -48,7 +48,7 @@ export function Hero() {
             variants={headingContainer}
             initial="hidden"
             animate="visible"
-            className="font-display text-[11vw] font-extrabold leading-[0.98] text-espresso sm:text-[8vw] lg:text-[4.6vw]"
+            className="font-display text-[9.6vw] font-extrabold leading-[0.98] text-espresso sm:text-[8vw] lg:text-[min(4.6vw,4.5rem)]"
           >
             <motion.span variants={headingLine} className="block">
               {line1}
@@ -75,7 +75,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 1.3, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-10 flex flex-wrap items-center gap-5"
+            className="mt-10 grid grid-cols-1 gap-4 min-[540px]:flex min-[540px]:items-center min-[540px]:gap-5"
           >
             <LinkButton href="/contact" variant="primary">
               Plan Your Event

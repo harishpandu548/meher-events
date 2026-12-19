@@ -41,7 +41,7 @@ const focusAreas = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-ivory/95 pb-20 pt-40 lg:pb-28 lg:pt-52">
+      <section className="relative overflow-hidden bg-ivory/95 pb-16 pt-32 sm:pt-40 lg:pb-28 lg:pt-52">
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_80%_20%,rgba(212,175,55,0.1),transparent_70%)]" />
           <div className="noise-overlay" />
@@ -51,7 +51,7 @@ export default function AboutPage() {
             <SectionLabel>About Meher Events</SectionLabel>
           </Reveal>
           <Reveal delay={0.1}>
-            <h1 className="mt-8 max-w-4xl font-display text-5xl font-extrabold leading-[0.98] text-espresso sm:text-6xl lg:text-7xl">
+            <h1 className="mt-8 max-w-4xl font-display text-[2.6rem] font-extrabold leading-[0.98] text-espresso min-[400px]:text-5xl sm:text-6xl lg:text-7xl">
               Precision behind{" "}
               <span className="text-gold-sheen">every spectacle.</span>
             </h1>
@@ -68,9 +68,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="relative bg-champagne/95 py-24 lg:py-32">
-        <div className="container-prod grid grid-cols-1 gap-16 lg:grid-cols-12">
-          <Reveal className="relative h-[380px] overflow-hidden lg:col-span-6 lg:h-[520px]">
+      <section className="relative bg-champagne/95 py-20 lg:py-32">
+        <div className="container-prod grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="relative aspect-[3/2] overflow-hidden lg:col-span-6 lg:aspect-auto lg:h-[520px]">
             <Image
               src="/media/about/crew.webp"
               alt="Meher Events production crew on-site"
@@ -111,7 +111,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="relative bg-ivory/95 py-24 lg:py-32">
+      <section className="relative bg-ivory/95 py-20 lg:py-32">
         <div className="container-prod">
           <Reveal>
             <SectionLabel>What We Focus On</SectionLabel>
@@ -132,7 +132,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="relative bg-champagne/95 py-24 lg:py-32">
+      <section className="relative bg-champagne/95 py-20 lg:py-32">
         <div className="container-prod flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
           <Reveal>
             <h2 className="max-w-xl font-display text-3xl font-bold leading-tight text-espresso sm:text-4xl">

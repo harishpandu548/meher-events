@@ -34,7 +34,7 @@ function NavLinkItem({
       href={href}
       onMouseMove={handleMove}
       data-cursor-plain
-      className="group relative isolate overflow-hidden rounded-full px-4 py-2 font-body text-xs uppercase tracking-[0.25em]"
+      className="group relative isolate overflow-hidden rounded-full px-2.5 py-2 font-body text-xs uppercase tracking-[0.12em] xl:px-4 xl:tracking-[0.25em]"
     >
       <span aria-hidden className="liquid-fill absolute inset-0 -z-10 rounded-full bg-gold" />
       <span
@@ -48,7 +48,7 @@ function NavLinkItem({
       {active && (
         <motion.span
           layoutId="nav-underline"
-          className="absolute -bottom-0.5 left-4 right-4 z-10 h-px bg-gold"
+          className="absolute -bottom-0.5 left-2.5 right-2.5 z-10 xl:left-4 xl:right-4 h-px bg-gold"
         />
       )}
     </Link>
@@ -97,7 +97,7 @@ export function Navbar() {
           <Logo size="sm" className="md:hidden" />
           <Logo size="md" className="hidden md:inline-flex" />
 
-          <nav className="hidden items-center gap-2 lg:flex">
+          <nav className="hidden items-center lg:flex xl:gap-2">
             {links.map((link) => (
               <NavLinkItem
                 key={link.href}
@@ -112,7 +112,7 @@ export function Navbar() {
             <LinkButton
               href="/contact"
               variant="ghost"
-              className="hidden !px-6 !py-3 !text-xs !tracking-[0.2em] lg:inline-flex"
+              className="hidden whitespace-nowrap !px-4 !py-3 !text-xs !tracking-[0.1em] lg:inline-flex xl:!px-6 xl:!tracking-[0.2em]"
             >
               Plan Your Event
             </LinkButton>
@@ -120,7 +120,7 @@ export function Navbar() {
               aria-label="Open menu"
               onClick={() => setMobileOpen(true)}
               data-cursor-plain
-              className="inline-flex h-10 w-10 items-center justify-center text-espresso lg:hidden"
+              className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-espresso lg:hidden"
             >
               <Menu className="h-6 w-6" strokeWidth={1.5} />
             </button>

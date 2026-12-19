@@ -2,7 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    formats: ["image/webp"],
+    // Next 15.5 bug: a visitor disconnecting mid-resize leaves that image hanging for everyone until restart.
+    unoptimized: true,
   },
 };
 

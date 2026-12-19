@@ -27,7 +27,7 @@ export function WhatsAppButton() {
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="group fixed bottom-6 right-6 isolate z-40 inline-flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-gold/50 bg-ivory/90 text-gold-dark shadow-[0_8px_24px_-8px_rgba(156,112,43,0.35)] backdrop-blur-md transition-colors duration-500 hover:border-gold hover:text-espresso"
+      className="group fixed bottom-4 right-4 isolate sm:bottom-6 sm:right-6 z-40 inline-flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-gold/50 bg-ivory/90 text-gold-dark shadow-[0_8px_24px_-8px_rgba(156,112,43,0.35)] backdrop-blur-md transition-colors duration-500 hover:border-gold hover:text-espresso"
     >
       <span aria-hidden className="liquid-fill absolute inset-0 -z-10 rounded-full bg-gold" />
       <MessageCircle className="relative h-5 w-5" strokeWidth={1.5} />

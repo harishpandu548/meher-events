@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function GalleryPage() {
   return (
-    <section className="relative bg-ivory/95 pt-36 lg:pt-44">
+    <section className="relative bg-ivory/95 pt-32 sm:pt-36 lg:pt-44">
       <div className="container-prod pb-6 text-center">
         <h1 className="font-display text-5xl font-extrabold leading-[0.98] text-espresso sm:text-6xl">
           Gallery

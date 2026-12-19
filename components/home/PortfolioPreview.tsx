@@ -13,7 +13,7 @@ export function PortfolioPreview() {
   const rest = portfolioItems.filter((p) => !p.featured).slice(0, 3);
 
   return (
-    <section className="relative bg-ivory/95 py-28 lg:py-40">
+    <section className="relative bg-ivory/95 py-20 md:py-28 xl:py-40">
       <div className="container-prod">
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
           <div>
@@ -26,25 +26,25 @@ export function PortfolioPreview() {
               </h2>
             </Reveal>
           </div>
-          <Reveal delay={0.15}>
+          <Reveal delay={0.15} className="shrink-0">
             <LinkButton href="/portfolio" variant="secondary">
               View Full Portfolio
             </LinkButton>
           </Reveal>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-16 sm:grid-cols-2">
           {featured.map((item) => (
             <Reveal key={item.id}>
               <Link href="/portfolio" className="group block">
-                <div className="relative h-80 w-full overflow-hidden lg:h-96">
+                <div className="relative aspect-[3/2] w-full overflow-hidden">
                   {item.image ? (
                     <>
                       <Image
                         src={item.image}
                         alt={item.title}
                         fill
-                        sizes="(min-width: 1024px) 48vw, 100vw"
+                        sizes="(min-width: 640px) 48vw, 100vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <IllustrativeTag />
@@ -64,7 +64,7 @@ export function PortfolioPreview() {
                       {item.category}
                       {item.illustrative ? " \u00b7 Illustrative" : ""}
                     </span>
-                    <h3 className="mt-1 font-display text-2xl text-espresso">
+                    <h3 className="mt-1 font-display text-xl text-espresso lg:text-2xl">
                       {item.title}
                     </h3>
                   </div>
@@ -75,11 +75,11 @@ export function PortfolioPreview() {
           ))}
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
           {rest.map((item, i) => (
             <Reveal key={item.id} delay={i * 0.06}>
               <Link href="/portfolio" className="group block">
-                <div className="relative h-56 w-full overflow-hidden">
+                <div className="relative aspect-[3/2] w-full overflow-hidden">
                   {item.image ? (
                     <>
                       <Image

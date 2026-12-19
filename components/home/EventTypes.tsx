@@ -11,7 +11,7 @@ import { PartyPopper } from "lucide-react";
 
 export function EventTypes() {
   return (
-    <section className="relative bg-champagne/95 py-28 lg:py-40">
+    <section className="relative bg-champagne/95 py-20 md:py-28 xl:py-40">
       <div className="container-prod">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div>
@@ -32,7 +32,7 @@ export function EventTypes() {
           </Reveal>
         </div>
 
-        <div className="mt-16 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5">
+        <div className="mt-10 columns-1 sm:mt-16 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5">
           {eventTypes.map((type, i) => (
             <Reveal key={type.slug} delay={i * 0.06} className="break-inside-avoid">
               <motion.div
@@ -54,7 +54,7 @@ export function EventTypes() {
                         sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
                         className="object-cover"
                       />
-                      <IllustrativeTag />
+                      <IllustrativeTag className="bottom-auto top-3" />
                     </div>
                   ) : (
                     <MediaPlaceholder
@@ -66,16 +66,16 @@ export function EventTypes() {
                     />
                   )}
                 </motion.div>
-                <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/20 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-6">
-                  <h3 className="font-display text-2xl text-ivory">
+                <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/20 to-transparent [@media(hover:none)]:via-espresso/60" />
+                <div className="absolute inset-x-0 bottom-0 p-4 xl:p-6">
+                  <h3 className="font-display text-xl text-ivory xl:text-2xl">
                     {type.title}
                   </h3>
                   <motion.p
                     variants={{ hover: { opacity: 1, height: "auto" } }}
                     initial={{ opacity: 0, height: 0 }}
                     transition={{ duration: 0.4 }}
-                    className="mt-2 overflow-hidden font-body text-sm text-ivory/65"
+                    className="mt-2 overflow-hidden font-body text-[13px] leading-snug text-ivory/75 xl:text-sm [@media(hover:none)]:!h-auto [@media(hover:none)]:!opacity-100"
                   >
                     {type.description}
                   </motion.p>

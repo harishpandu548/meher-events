@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X, Image as ImageIcon } from "lucide-react";
 import { galleryImages } from "@/lib/data/gallery";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
+import { Portal } from "@/components/ui/Portal";
 import { IllustrativeTag } from "@/components/ui/IllustrativeTag";
 import { cn } from "@/lib/utils";
 import { useLenisLock } from "@/lib/useLenisLock";
@@ -87,52 +88,54 @@ export function GalleryGrid() {
         </AnimatePresence>
       </div>
 
-      <AnimatePresence>
-        {activeImage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActive(null)}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-espresso/95 p-6 backdrop-blur-sm"
-          >
-            <button
-              aria-label="Close"
-              onClick={() => setActive(null)}
-              className="absolute right-6 top-6 text-ivory/70 hover:text-gold"
-            >
-              <X className="h-7 w-7" strokeWidth={1.5} />
-            </button>
+      <Portal>
+        <AnimatePresence>
+          {activeImage && (
             <motion.div
-              initial={{ scale: 0.96, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl max-h-full bg-espresso"
-              style={{ aspectRatio: activeImage.imageAspect ?? "4/3" }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setActive(null)}
+              className="fixed inset-0 z-[70] flex items-center justify-center bg-espresso/95 p-6 backdrop-blur-sm"
             >
-              {activeImage.image ? (
-                <>
-                  <Image
-                    src={activeImage.image}
-                    alt={activeImage.label}
-                    fill
-                    sizes="(min-width: 1024px) 60vw, 100vw"
-                    className="object-contain"
+              <button
+                aria-label="Close"
+                onClick={() => setActive(null)}
+                className="absolute right-4 top-4 z-10 p-2 text-ivory/70 hover:text-gold"
+              >
+                <X className="h-7 w-7" strokeWidth={1.5} />
+              </button>
+              <motion.div
+                initial={{ scale: 0.96, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-3xl max-h-full bg-espresso"
+                style={{ aspectRatio: activeImage.imageAspect ?? "4/3" }}
+              >
+                {activeImage.image ? (
+                  <>
+                    <Image
+                      src={activeImage.image}
+                      alt={activeImage.label}
+                      fill
+                      sizes="(min-width: 1024px) 60vw, 100vw"
+                      className="object-contain"
+                    />
+                    <IllustrativeTag />
+                  </>
+                ) : (
+                  <MediaPlaceholder
+                    tone={activeImage.mediaTone}
+                    label={activeImage.label}
+                    icon={ImageIcon}
+                    className="h-full w-full"
                   />
-                  <IllustrativeTag />
-                </>
-              ) : (
-                <MediaPlaceholder
-                  tone={activeImage.mediaTone}
-                  label={activeImage.label}
-                  icon={ImageIcon}
-                  className="h-full w-full"
-                />
-              )}
+                )}
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </Portal>
     </>
   );
 }

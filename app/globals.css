@@ -26,6 +26,7 @@ body {
   background-color: #fff9f0;
   color: #322b24;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 html.lenis {
@@ -131,7 +132,14 @@ html.lenis body {
   padding-right: 1.5rem;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
+  .container-prod {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
   .container-prod {
     padding-left: 4rem;
     padding-right: 4rem;

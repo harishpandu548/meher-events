@@ -14,7 +14,7 @@ type BaseProps = {
 };
 
 const base =
-  "group relative isolate inline-flex items-center justify-center gap-2 overflow-hidden px-8 py-4 font-body text-xs uppercase tracking-[0.14em] transition-colors duration-500 ease-cinematic";
+  "group relative isolate inline-flex items-center justify-center gap-2 overflow-hidden px-8 py-4 text-center font-body text-xs uppercase tracking-[0.14em] transition-colors duration-500 ease-cinematic";
 
 const variants: Record<Variant, { wrap: string; text: string; liquid?: string }> = {
   primary: {
@@ -71,7 +71,7 @@ export function LinkButton({
       className={cn(base, v.wrap, className)}
     >
       {v.liquid && <span aria-hidden className={cn("liquid-fill absolute inset-0 -z-10", v.liquid)} />}
-      <span className={cn("relative transition-colors duration-500", v.text)}>{children}</span>
+      <span className={cn("relative inline-flex items-center gap-2 transition-colors duration-500", v.text)}>{children}</span>
     </Link>
   );
 }
@@ -95,7 +95,7 @@ export function Button({
       className={cn(base, v.wrap, className)}
     >
       {v.liquid && <span aria-hidden className={cn("liquid-fill absolute inset-0 -z-10", v.liquid)} />}
-      <span className={cn("relative transition-colors duration-500", v.text)}>{children}</span>
+      <span className={cn("relative inline-flex items-center gap-2 transition-colors duration-500", v.text)}>{children}</span>
     </button>
   );
 }

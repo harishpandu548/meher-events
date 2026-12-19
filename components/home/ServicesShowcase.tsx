@@ -20,7 +20,7 @@ export function ServicesShowcase() {
   const activeService = services[active];
 
   return (
-    <section className="relative bg-champagne/95 py-28 lg:py-40">
+    <section className="relative bg-champagne/95 py-20 md:py-28 xl:py-40">
       <div className="container-prod">
         <Reveal>
           <SectionLabel>Our Capabilities</SectionLabel>
@@ -32,7 +32,7 @@ export function ServicesShowcase() {
         </Reveal>
 
         {/* Desktop: interactive split layout */}
-        <div className="mt-16 hidden gap-16 lg:grid lg:grid-cols-12">
+        <div className="mt-16 hidden items-center gap-10 lg:grid lg:grid-cols-12 xl:gap-16">
           <div className="lg:col-span-5">
             <ul className="divide-y divide-line border-y border-line">
               {services.map((service, i) => {
@@ -53,7 +53,7 @@ export function ServicesShowcase() {
                           strokeWidth={1.5}
                         />
                         <span
-                          className={`font-display text-2xl transition-colors duration-300 ${
+                          className={`font-display text-xl transition-colors duration-300 xl:text-2xl ${
                             isActive ? "text-gold-sheen" : "text-espresso/70"
                           }`}
                         >
@@ -124,7 +124,7 @@ export function ServicesShowcase() {
         </div>
 
         {/* Mobile / tablet: stacked cards */}
-        <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:hidden">
+        <div className="mt-10 grid grid-cols-1 gap-8 sm:mt-14 sm:grid-cols-2 lg:hidden">
           {services.map((service, i) => {
             const Icon = icons[i];
             return (
@@ -158,7 +158,7 @@ export function ServicesShowcase() {
                     <h3 className="font-display text-xl text-espresso">
                       {service.title}
                     </h3>
-                    <ArrowUpRight className="h-5 w-5 text-gold-dark" strokeWidth={1.5} />
+                    <ArrowUpRight className="h-5 w-5 shrink-0 text-gold-dark" strokeWidth={1.5} />
                   </div>
                   <p className="mt-2 font-body text-sm text-muted">
                     {service.tagline}

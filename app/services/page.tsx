@@ -19,7 +19,7 @@ const icons = [Monitor, Volume2, Construction, Lightbulb, Tv, Sparkles];
 export default function ServicesPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-ivory/95 pb-16 pt-40 lg:pb-20 lg:pt-52">
+      <section className="relative overflow-hidden bg-ivory/95 pb-16 pt-32 sm:pt-40 lg:pb-20 lg:pt-52">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_20%_20%,rgba(212,175,55,0.1),transparent_70%)]" />
         <div className="noise-overlay" />
         <div className="container-prod relative z-10">
@@ -27,7 +27,7 @@ export default function ServicesPage() {
             <SectionLabel>Our Services</SectionLabel>
           </Reveal>
           <Reveal delay={0.1}>
-            <h1 className="mt-8 max-w-3xl font-display text-5xl font-extrabold leading-[0.98] text-espresso sm:text-6xl">
+            <h1 className="mt-8 max-w-3xl font-display text-[2.6rem] font-extrabold min-[400px]:text-5xl leading-[0.98] text-espresso sm:text-6xl">
               Six disciplines, engineered as one production.
             </h1>
           </Reveal>
@@ -53,7 +53,7 @@ export default function ServicesPage() {
                 i % 2 === 1 && "bg-champagne/70"
               )}
             >
-              <div className="container-prod grid grid-cols-1 gap-12 py-16 lg:grid-cols-12 lg:gap-16 lg:py-24">
+              <div className="container-prod grid grid-cols-1 gap-8 py-14 sm:gap-12 sm:py-16 lg:grid-cols-12 lg:gap-16 lg:py-24">
                 <Reveal className={cn("lg:col-span-6", reversed && "lg:order-2")}>
                   <div
                     className={cn(
