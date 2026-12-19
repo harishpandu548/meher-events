@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { MessageCircle, ClipboardList, Hammer, Sparkle } from "lucide-react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
@@ -36,34 +35,11 @@ const steps = [
 
 export function Process() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const lineRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches || !sectionRef.current || !lineRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        lineRef.current,
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          ease: "none",
-          transformOrigin: "left center",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 70%",
-            end: "bottom 60%",
-            scrub: 0.6,
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 0.7", "end 0.6"],
+  });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
     <section ref={sectionRef} className="relative bg-ivory/95 py-20 md:py-28 xl:py-40">
@@ -79,10 +55,9 @@ export function Process() {
 
         <div className="relative mt-12 lg:mt-20">
           <div className="absolute left-0 right-0 top-6 hidden h-px bg-line lg:block" />
-          <div
-            ref={lineRef}
-            className="absolute left-0 top-6 hidden h-px w-full bg-gold lg:block"
-            style={{ transform: "scaleX(0)" }}
+          <motion.div
+            className="absolute left-0 top-6 hidden h-px w-full origin-left bg-gold lg:block"
+            style={{ scaleX }}
           />
 
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-12 lg:grid-cols-4 lg:gap-8">

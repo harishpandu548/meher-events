@@ -23,11 +23,11 @@ export function Logo({
     <Link href="/" className={cn("inline-flex shrink-0 flex-col items-start leading-none", className)}>
       <span className="relative" style={{ height: h, width: h * LOGO_ASPECT }}>
         <Image
-          src="/media/brand/logo.webp"
+          src="/media/brand/logo-520.webp"
           alt="Meher Events"
           fill
           priority
-          sizes={`${Math.round(h * LOGO_ASPECT)}px`}
+          unoptimized
           className="object-contain"
         />
       </span>

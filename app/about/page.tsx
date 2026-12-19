@@ -47,16 +47,16 @@ export default function AboutPage() {
           <div className="noise-overlay" />
         </div>
         <div className="container-prod relative z-10">
-          <Reveal>
+          <div className="animate-fade-up">
             <SectionLabel>About Meher Events</SectionLabel>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </div>
+          <div className="animate-fade-up" style={{ animationDelay: "80ms" }}>
             <h1 className="mt-8 max-w-4xl font-display text-[2.6rem] font-extrabold leading-[0.98] text-espresso min-[400px]:text-5xl sm:text-6xl lg:text-7xl">
               Precision behind{" "}
               <span className="text-gold-sheen">every spectacle.</span>
             </h1>
-          </Reveal>
-          <Reveal delay={0.2}>
+          </div>
+          <div className="animate-fade-up" style={{ animationDelay: "160ms" }}>
             <p className="mt-8 max-w-2xl font-body text-base leading-relaxed text-muted sm:text-lg">
               Meher Events is a Hyderabad-based technical event production
               company specialising in LED screens, professional audio,
@@ -64,7 +64,7 @@ export default function AboutPage() {
               exist to handle the technical craft behind live experiences —
               so the moment on stage always lands exactly as planned.
             </p>
-          </Reveal>
+          </div>
         </div>
       </section>
 

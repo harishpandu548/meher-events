@@ -16,6 +16,7 @@ html {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
@@ -116,6 +117,87 @@ html.lenis body {
 .group:hover .liquid-fill,
 .group:focus-visible .liquid-fill {
   clip-path: circle(140% at var(--x, 50%) var(--y, 50%));
+}
+
+/* Loading screen: two ivory curtains that part once the page is ready. */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  /* Safety net if scripts are blocked: the screen still clears itself. */
+  animation: intro-clear 0s linear 4s forwards;
+}
+
+#intro::before,
+#intro::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(50% + 1px);
+  background: #fff9f0;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+#intro::before {
+  left: 0;
+}
+
+#intro::after {
+  right: 0;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.2s ease;
+}
+
+.intro-cue {
+  color: #322b24;
+  animation: intro-cue 0.3s ease-out both;
+}
+
+.intro-cue:last-child {
+  color: #9c702b;
+}
+
+html[data-intro="leaving"] #intro {
+  pointer-events: none;
+}
+
+html[data-intro="leaving"] #intro::before {
+  transform: translateX(-100%);
+}
+
+html[data-intro="leaving"] #intro::after {
+  transform: translateX(100%);
+}
+
+html[data-intro="leaving"] .intro-content {
+  opacity: 0;
+}
+
+html[data-intro="done"] #intro {
+  display: none;
+}
+
+@keyframes intro-cue {
+  from {
+    opacity: 0.25;
+  }
+}
+
+@keyframes intro-clear {
+  to {
+    visibility: hidden;
+  }
 }
 
 .gold-line {

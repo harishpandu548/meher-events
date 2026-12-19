@@ -23,20 +23,20 @@ export default function ServicesPage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_20%_20%,rgba(212,175,55,0.1),transparent_70%)]" />
         <div className="noise-overlay" />
         <div className="container-prod relative z-10">
-          <Reveal>
+          <div className="animate-fade-up">
             <SectionLabel>Our Services</SectionLabel>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </div>
+          <div className="animate-fade-up" style={{ animationDelay: "80ms" }}>
             <h1 className="mt-8 max-w-3xl font-display text-[2.6rem] font-extrabold min-[400px]:text-5xl leading-[0.98] text-espresso sm:text-6xl">
               Six disciplines, engineered as one production.
             </h1>
-          </Reveal>
-          <Reveal delay={0.2}>
+          </div>
+          <div className="animate-fade-up" style={{ animationDelay: "160ms" }}>
             <p className="mt-6 max-w-xl font-body text-base leading-relaxed text-muted">
               Every service below can stand alone or combine into a complete
               technical production for your event.
             </p>
-          </Reveal>
+          </div>
         </div>
       </section>
 

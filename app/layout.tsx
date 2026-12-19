@@ -8,6 +8,8 @@ import { CustomCursor } from "@/components/ui/CustomCursor";
 import { BackgroundAtmosphere } from "@/components/ui/BackgroundAtmosphere";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { Intro } from "@/components/ui/Intro";
+import { SITE_URL } from "@/lib/site";
 import { COMPANY } from "@/lib/utils";
 
 const display = localFont({
@@ -15,10 +17,8 @@ const display = localFont({
   display: "swap",
   src: [
     { path: "./fonts/playfair-display-500.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/playfair-display-600.woff2", weight: "600", style: "normal" },
     { path: "./fonts/playfair-display-700.woff2", weight: "700", style: "normal" },
     { path: "./fonts/playfair-display-800.woff2", weight: "800", style: "normal" },
-    { path: "./fonts/playfair-display-900.woff2", weight: "900", style: "normal" },
   ],
 });
 
@@ -26,17 +26,12 @@ const body = localFont({
   variable: "--font-body",
   display: "swap",
   src: [
-    { path: "./fonts/inter-300.woff2", weight: "300", style: "normal" },
     { path: "./fonts/inter-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/inter-500.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/inter-600.woff2", weight: "600", style: "normal" },
   ],
 });
 
-const siteUrl = "https://meherevents.example.com";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Meher Events | LED, Audio, Lighting & Stage Production in Hyderabad",
     template: "%s | Meher Events",
@@ -55,7 +50,7 @@ export const metadata: Metadata = {
     title: "Meher Events | We Engineer Unforgettable Experiences",
     description:
       "Professional LED screens, audio, lighting, trussing and special effects for weddings, concerts, corporate events and more — based in Hyderabad.",
-    url: siteUrl,
+    url: SITE_URL,
     siteName: "Meher Events",
     locale: "en_IN",
     type: "website",
@@ -66,16 +61,13 @@ export const metadata: Metadata = {
     description:
       "Professional LED screens, audio, lighting, trussing and special effects for events in Hyderabad.",
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: COMPANY.name,
-  image: "",
+  image: `${SITE_URL}/media/gallery/concert-led.webp`,
   address: {
     "@type": "PostalAddress",
     streetAddress: "Golnaka, Amberpet",
@@ -84,7 +76,7 @@ const jsonLd = {
     addressCountry: "IN",
   },
   telephone: COMPANY.phones,
-  url: siteUrl,
+  url: SITE_URL,
   sameAs: [COMPANY.instagramUrl],
   areaServed: "Hyderabad",
   description:
@@ -95,8 +87,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <body className="font-body antialiased">
+        <Intro />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

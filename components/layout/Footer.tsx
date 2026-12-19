@@ -104,7 +104,7 @@ export function Footer() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        className="group select-none pb-2 text-center font-display text-[min(18vw,22rem)] font-semibold leading-none"
+        className="group select-none pb-2 text-center font-display text-[min(18vw,22rem)] font-bold leading-none"
       >
         <span className="text-outline-gold">MEHER</span>
       </motion.div>

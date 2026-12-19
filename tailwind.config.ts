@@ -38,7 +38,9 @@ const config: Config = {
           "radial-gradient(60% 60% at 50% 30%, rgba(212,175,55,0.14) 0%, rgba(255,249,240,0) 70%)",
       },
       animation: {
-        "fade-up": "fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards",
+        "fade-up": "fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) both",
+        "fade-down": "fadeDown 0.6s cubic-bezier(0.16,1,0.3,1) both",
+        nudge: "nudge 1.8s ease-in-out infinite",
         shimmer: "shimmer 3.5s linear infinite",
         "pulse-slow": "pulseSlow 4s ease-in-out infinite",
       },
@@ -46,6 +48,14 @@ const config: Config = {
         fadeUp: {
           "0%": { opacity: "0", transform: "translateY(24px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        fadeDown: {
+          "0%": { opacity: "0", transform: "translateY(-24px)" },
+          "100%": { opacity: "1", transform: "none" },
+        },
+        nudge: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(8px)" },
         },
         shimmer: {
           "0%": { backgroundPosition: "0% 50%" },

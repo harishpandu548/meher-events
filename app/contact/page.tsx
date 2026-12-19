@@ -16,14 +16,14 @@ export default function ContactPage() {
   return (
     <section className="relative bg-ivory/95 pb-20 pt-32 sm:pb-28 sm:pt-36 lg:pt-44">
       <div className="container-prod">
-        <Reveal>
+        <div className="animate-fade-up">
           <SectionLabel>Get In Touch</SectionLabel>
-        </Reveal>
-        <Reveal delay={0.1}>
+        </div>
+        <div className="animate-fade-up" style={{ animationDelay: "80ms" }}>
           <h1 className="mt-8 max-w-2xl font-display text-[2.6rem] font-extrabold min-[400px]:text-5xl leading-[0.98] text-espresso sm:text-6xl">
             Let&apos;s plan your event.
           </h1>
-        </Reveal>
+        </div>
 
         <div className="mt-10 grid grid-cols-1 gap-10 sm:mt-16 lg:grid-cols-12 xl:gap-16">
           <Reveal delay={0.15} className="lg:col-span-7">

@@ -82,12 +82,9 @@ export function Navbar() {
 
   return (
     <>
-      <motion.header
-        initial={{ y: -40, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-cinematic",
+          "animate-fade-down fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-cinematic",
           scrolled
             ? "border-b border-line bg-ivory/90 shadow-[0_4px_24px_-8px_rgba(156,112,43,0.18)] backdrop-blur-md"
             : "bg-gradient-to-b from-ivory/85 via-ivory/45 to-transparent"
@@ -126,7 +123,7 @@ export function Navbar() {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <MobileMenu
         open={mobileOpen}
